@@ -34,8 +34,7 @@ jobs:
           name: tierra-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-      - name: Decode Release Keystore & Build Signed AAB
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Build Signed Release AAB (if keystore is configured)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -43,12 +42,16 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           REVENUECAT_GOOGLE_API_KEY: ${{ secrets.REVENUECAT_GOOGLE_API_KEY }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > tierra-release.jks
-          KEYSTORE_FILE="$PWD/tierra-release.jks" gradle bundleRelease
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > tierra-release.jks
+            KEYSTORE_FILE="$PWD/tierra-release.jks" gradle bundleRelease
+          else
+            echo "No release keystore secret configured yet; skipping signed AAB."
+          fi
 
       - name: Upload Signed Release AAB
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: tierra-release-aab
           path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore
