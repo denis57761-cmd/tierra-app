@@ -30,8 +30,8 @@ object BillingManager {
     private var configured = false
 
     fun initialize(context: Context) {
-        val key = BuildConfig.REVENUECAT_API_KEY
-        if (key.startsWith("goog_REPLACE")) return
+    val key = BuildConfig.REVENUECAT_API_KEY.trim()
+    if (key.isBlank() || key.startsWith("goog_REPLACE") || !key.startsWith("goog_")) return
         Purchases.logLevel = if (BuildConfig.DEBUG) LogLevel.DEBUG else LogLevel.WARN
         Purchases.configure(PurchasesConfiguration.Builder(context, key).build())
         configured = true
