@@ -1,0 +1,3 @@
+-keepattributes *Annotation*
+-keep class app.tierra.phrases.data.** { *; }
+-keep class com.revenuecat.purchases.** { *; }
