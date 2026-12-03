@@ -3,178 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Tierra: Daily Therapy Phrases</title>
+  <title>Tierra — Privacy Policy & Terms of Use</title>
   <style>
     :root {
-      --bg: #F6F8F6;
-      --surface: #FFFFFF;
+      --forest: #102B1F;
+      --forest-mid: #1B4332;
+      --gold: #C8A04E;
+      --gold-soft: #E6C56F;
+      --cream: #F8F5EE;
+      --card: #FFFFFF;
       --ink: #13221C;
-      --muted: #46574F;
-      --accent: #1B4332;
-      --border: #DCE4DF;
+      --muted: #52665D;
+      --border: #E2DDD2;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--cream);
       color: var(--ink);
-      line-height: 1.65;
-      padding: 32px 16px 64px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0B1F16 0%, #173C2C 55%, #0D241B 100%);
+      color: #F8F1DE;
+      padding: 40px 20px 32px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      letter-spacing: 0.24em;
+      color: var(--gold-soft);
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: #CDB98A;
+    }
+    .lang-bar {
+      display: inline-flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 197, 111, 0.35);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #F2E8D0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold-soft);
+      color: var(--forest);
     }
     .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--surface);
+      max-width: 820px;
+      margin: 28px auto 56px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px clamp(20px, 5vw, 48px);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 30px rgba(16, 43, 31, 0.05);
     }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
+    .summary-box {
+      background: #F1F6F3;
+      border-left: 4px solid var(--forest-mid);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-size: 14.5px;
     }
-    .brand { font-size: 20px; font-weight: 700; color: var(--accent); }
-    .lang-nav a {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      margin: 0 0 6px;
+      color: var(--forest);
+    }
+    .updated {
       font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      margin-left: 6px;
+      color: var(--muted);
+      margin: 0 0 20px;
     }
-    .lang-nav a:hover { background: var(--accent); color: #fff; }
-    h1 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
-    .meta { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-    h2 { font-size: 18px; color: var(--accent); margin: 26px 0 10px; }
-    p, li { font-size: 15px; color: #24352E; margin-bottom: 10px; }
-    ul { padding-left: 20px; margin-bottom: 14px; }
-    a { color: var(--accent); }
-    .divider { border: 0; border-top: 2px solid var(--border); margin: 44px 0; }
-    .note {
-      background: #EEF4F0;
-      border-left: 4px solid var(--accent);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 18px 0;
-      font-size: 14px;
+    h2 {
+      font-size: 18px;
+      color: var(--forest-mid);
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    p { margin: 8px 0 12px; }
+    a { color: var(--forest-mid); font-weight: 600; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="topbar">
-      <div class="brand">Tierra: Daily Therapy Phrases</div>
-      <nav class="lang-nav">
-        <a href="#en">English</a>
-        <a href="#es">Español</a>
-      </nav>
+  <header class="hero">
+    <div class="brand">TIERRA</div>
+    <p class="subtitle">Privacy Policy &amp; Terms of Use · Политика конфиденциальности · Política de Privacidad</p>
+    <div class="lang-bar" role="tablist" aria-label="Language">
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">Русский</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-es" onclick="setLang('es')">Español</button>
     </div>
+  </header>
 
-    <!-- ENGLISH VERSION -->
-    <section id="en">
-      <h1>Privacy Policy</h1>
-      <p class="meta">Effective Date: November 30, 2026 &middot; App: Tierra: Daily Therapy Phrases (<code>app.tierra.phrases</code>)</p>
+  <main class="wrap">
+    <div class="card">
 
-      <p>
-        Your privacy and emotional safety are central to <strong>Tierra: Daily Therapy Phrases</strong> ("Tierra", "we", "our").
-        This Privacy Policy explains what information the app processes, how it is stored, and your rights.
-      </p>
+      <!-- ==================== RUSSIAN ==================== -->
+      <section id="sec-ru" class="lang-section" lang="ru">
+        <h1>Политика конфиденциальности и Условия использования</h1>
+        <p class="updated">Последнее обновление: 3 декабря 2026 г. · Приложение Tierra (Android / iOS)</p>
 
-      <div class="note">
-        <strong>Privacy-First Summary:</strong> Tierra does not require account registration, does not sell personal data, and stores your favorites, somatic check-ins, evening reflections, custom phrases, and personal voice recordings <strong>locally on your device only</strong>.
-      </div>
+        <div class="summary-box">
+          <strong>Коротко о главном:</strong> Tierra не требует регистрации и аккаунта, не продаёт персональные данные и не использует рекламные трекеры. Ваш дневник практики, избранные фразы, заметки к сессиям и голосовые записи хранятся <strong>исключительно локально на вашем устройстве</strong>.
+        </div>
 
-      <h2>1. Data Stored Locally on Your Device</h2>
-      <ul>
-        <li><strong>Practice Data:</strong> Favorite phrases, 7-day focus selection, somatic check-in history, days of presence, evening reflections, and custom phrases are saved exclusively in local device storage (Android Room database). We cannot read or access this data.</li>
-        <li><strong>My Voice Audio Recordings:</strong> If you choose to record a phrase in your own voice, the microphone permission (<code>RECORD_AUDIO</code>) is used solely to record and play back that audio locally on your device. Recordings are never uploaded to any server.</li>
-        <li><strong>Notifications &amp; Preferences:</strong> Selected language (EN/ES), background theme, and daily reminder schedule are stored locally on your device.</li>
-      </ul>
+        <h2>1. Данные, которые хранятся локально на вашем устройстве</h2>
+        <ul>
+          <li><strong>Дневник практики и личные записи:</strong> избранные фразы, телесные реакции, заметки «На сессию», личные фразы («Мои опоры»), дни присутствия и календарь сохраняются только в памяти вашего телефона. У разработчика нет доступа к этим записям.</li>
+          <li><strong>Практика «Отпусти в землю»:</strong> текст, который вы вводите для отпускания напряжения, сразу удаляется после анимации и нигде не сохраняется.</li>
+          <li><strong>Голосовые записи («Мой голос»):</strong> разрешение на микрофон используется исключительно для записи и воспроизведения фраз вашим голосом прямо на устройстве. Аудиофайлы никогда не загружаются на внешние серверы.</li>
+          <li><strong>Защита отпечатком пальца, Face ID или PIN:</strong> для блокировки дневника используется встроенная системная проверка вашего телефона. Tierra не получает и не хранит ваши биометрические данные или пароль.</li>
+          <li><strong>Настройки и уведомления:</strong> выбранный фон, музыка, расписание уведомлений, «Тихий удар чаши» и «Капсула в будущее» обрабатываются локально на устройстве.</li>
+        </ul>
 
-      <h2>2. Subscriptions &amp; Payment Processing</h2>
-      <p>
-        In-app subscriptions (<em>Plus</em>, <em>Deep Pass</em>) and one-time purchases (<em>Deep Pass Lifetime</em>) are processed securely by <strong>Google Play Billing</strong>. We never see or store your credit card or banking details.
-      </p>
-      <p>
-        To manage subscription status, free trials, and purchase restoration without requiring a login, Tierra uses <strong>RevenueCat</strong>. RevenueCat receives an anonymous app user identifier and Google Play purchase receipts strictly to verify active entitlements. You can review <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat's Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
-      </p>
+        <h2>2. Подписки и оплата (Free / Pro / Extra VIP)</h2>
+        <p>Tierra предлагает бесплатный базовый доступ (Free), а также платные тарифы <strong>Pro</strong> и <strong>Extra VIP</strong> (Месяц, Год с 5-дневным бесплатным периодом и Навсегда).</p>
+        <ul>
+          <li>Все платежи обрабатываются защищёнными платёжными системами Google Play, Apple App Store, RuStore или ЮKassa. Мы не получаем и не храним данные ваших банковских карт.</li>
+          <li>Для проверки статуса подписки, 5-дневного пробного периода и функции «Восстановить покупки» без создания аккаунта в Google Play и App Store используется анонимный идентификатор покупки (RevenueCat).</li>
+          <li>Вы можете отменить подписку в любой момент в настройках вашего магазина приложений до окончания пробного или оплаченного периода.</li>
+        </ul>
 
-      <h2>3. Wellness Disclaimer (Not Medical Advice)</h2>
-      <p>
-        Tierra provides reflective, grounding, and mindfulness phrases for personal well-being. It is <strong>not</strong> a substitute for licensed psychotherapy, medical diagnosis, or crisis intervention. If you are experiencing a mental health emergency, please contact local emergency services or a crisis hotline (in the US, call or text <strong>988</strong>).
-      </p>
+        <h2>3. Важное уведомление о благополучии (не является медицинской услугой)</h2>
+        <p>Tierra — это инструмент для самоподдержки, осознанности и бережной эмоциональной регуляции. Приложение <strong>не заменяет</strong> профессиональную психотерапию, медицинскую диагностику или экстренную психологическую помощь.</p>
+        <p>Если вы находитесь в кризисной ситуации или чувствуете угрозу своей безопасности, пожалуйста, немедленно обратитесь за помощью: <strong>112</strong> (экстренные службы) или <strong>8-800-2000-122</strong> (телефон доверия в РФ).</p>
 
-      <h2>4. Data Deletion &amp; Your Rights (GDPR / CCPA)</h2>
-      <p>
-        Because your personal practice data and voice recordings live only on your phone, you can permanently delete all of them at any time by clearing the app's storage in Android Settings or uninstalling Tierra. For any subscription or privacy inquiries under GDPR, CCPA, or other regional laws, contact us at <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.
-      </p>
+        <h2>4. Удаление данных и ваши права</h2>
+        <p>Поскольку все личные записи хранятся на вашем устройстве, вы можете полностью удалить их в любой момент, очистив данные приложения в настройках телефона или удалив Tierra с устройства.</p>
 
-      <h2>5. Children's Privacy</h2>
-      <p>
-        Tierra is intended for general adult audiences (16+) and does not knowingly collect personal information from children under 13.
-      </p>
+        <h2>5. Условия использования</h2>
+        <ul>
+          <li>Весь текстовый, аудио- и визуальный контент Tierra предназначен для личного некоммерческого использования (в тарифе Extra VIP разрешено делиться 5-фразными подборками с клиентами в рамках практики).</li>
+          <li>Запрещено массовое копирование, перепродажа или публикация базы фраз Tierra в сторонних приложениях и сервисах.</li>
+        </ul>
 
-      <h2>6. Contact Us</h2>
-      <p>
-        If you have questions about this Privacy Policy, email us at <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.
-      </p>
-    </section>
+        <h2>6. Контакты поддержки</h2>
+        <p>По любым вопросам о конфиденциальности, подписках и работе приложения напишите нам: <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.</p>
+      </section>
 
-    <hr class="divider" />
+      <!-- ==================== ENGLISH ==================== -->
+      <section id="sec-en" class="lang-section" lang="en">
+        <h1>Privacy Policy &amp; Terms of Use</h1>
+        <p class="updated">Last updated: December 3, 2026 · Tierra App (Android &amp; iOS)</p>
 
-    <!-- SPANISH VERSION -->
-    <section id="es" lang="es">
-      <h1>Política de Privacidad</h1>
-      <p class="meta">Fecha de entrada en vigor: 30 de noviembre de 2026 &middot; Aplicación: Tierra: Frases Terapéuticas (<code>app.tierra.phrases</code>)</p>
+        <div class="summary-box">
+          <strong>Privacy at a glance:</strong> Tierra requires no account or sign-up, never sells personal data, and uses zero third-party ad trackers. Your Practice Journal, saved phrases, therapy notes, and voice recordings stay <strong>100% locally on your device</strong>.
+        </div>
 
-      <p>
-        Tu privacidad y seguridad emocional son prioritarias en <strong>Tierra: Frases Terapéuticas</strong> ("Tierra", "nosotros").
-        Esta Política de Privacidad explica qué datos procesa la aplicación, cómo se almacenan y cuáles son tus derechos.
-      </p>
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <ul>
+          <li><strong>Practice &amp; Journal Data:</strong> Saved phrases, somatic reactions, Practice Journal entries, therapy notes, custom anchors, and presence history are stored exclusively on your device. We cannot read or access your notes.</li>
+          <li><strong>“Release to the Earth” Ritual:</strong> Any text you type to release tension dissolves immediately and is never stored anywhere.</li>
+          <li><strong>Voice Recordings (“My Voice”):</strong> Microphone permission (<code>RECORD_AUDIO</code> / <code>NSMicrophoneUsageDescription</code>) is used solely to record and play back phrases in your own voice locally on your device. Audio files are never uploaded to external servers.</li>
+          <li><strong>Biometric / Face ID / PIN Lock:</strong> Journal locking uses your phone’s native system authentication. Tierra never sees or stores your fingerprints, Face ID data, or device passcode.</li>
+          <li><strong>Apple Health (iOS, Optional):</strong> If you enable Apple Health sync, Tierra writes completed breathing and grounding sessions as Mindful Minutes. We never sell or share health data.</li>
+          <li><strong>Preferences &amp; Reminders:</strong> Language, atmosphere, ambient audio, daily push times, Mindfulness Bell, and Letter to Future Me notifications are scheduled locally on your device.</li>
+        </ul>
 
-      <div class="note">
-        <strong>Resumen de privacidad:</strong> Tierra no exige crear una cuenta, no vende datos personales y guarda tus frases favoritas, registros somáticos, cierres nocturnos, frases personalizadas y grabaciones de voz <strong>únicamente de forma local en tu dispositivo</strong>.
-      </div>
+        <h2>2. Subscriptions &amp; Payments (Free / Pro / Extra VIP)</h2>
+        <p>Tierra offers a Free tier alongside <strong>Pro</strong> and <strong>Extra VIP</strong> plans (Monthly, Yearly with a 5-day free trial, and one-time Lifetime).</p>
+        <ul>
+          <li>All payments are processed securely by Google Play Billing or Apple App Store. We never receive or store your credit card or banking information.</li>
+          <li>To verify subscription status, free trials, and “Restore Purchases” without requiring an account, Tierra uses RevenueCat with an anonymous app user ID and store receipts.</li>
+          <li>Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period in your Google Play or Apple ID settings.</li>
+        </ul>
 
-      <h2>1. Datos almacenados localmente en tu dispositivo</h2>
-      <ul>
-        <li><strong>Datos de práctica:</strong> Frases guardadas, enfoque de 7 días, historial de respuestas somáticas, días de presencia, reflexiones nocturnas y frases personalizadas se almacenan únicamente en tu teléfono (base de datos local Android Room). No tenemos acceso a esta información.</li>
-        <li><strong>Grabaciones con tu propia voz (Mi Voz):</strong> Si decides grabar una frase con tu voz, el permiso de micrófono (<code>RECORD_AUDIO</code>) se utiliza exclusivamente para grabar y reproducir el audio en tu dispositivo. Nunca se sube a servidores externos.</li>
-        <li><strong>Preferencias y notificaciones:</strong> El idioma (EN/ES), el fondo elegido y los horarios de recordatorios se guardan localmente.</li>
-      </ul>
+        <h2>3. Wellness Disclaimer (Not Medical Care)</h2>
+        <p>Tierra provides reflective, systemic phrases and breathing practices for personal wellbeing and emotional grounding. It is <strong>not</strong> a substitute for licensed psychotherapy, medical diagnosis, or crisis intervention.</p>
+        <p>If you are experiencing a mental health emergency, please reach out immediately: call or text <strong>988</strong> (US &amp; Canada Suicide &amp; Crisis Lifeline), or contact your local emergency services.</p>
 
-      <h2>2. Suscripciones y pagos</h2>
-      <p>
-        Las suscripciones (<em>Plus</em>, <em>Deep Pass</em>) y la compra única (<em>Deep Pass Lifetime</em>) se procesan de forma segura mediante <strong>Google Play Billing</strong>. Nunca recibimos ni almacenamos datos de tarjetas bancarias.
-      </p>
-      <p>
-        Para verificar el estado de tu suscripción, pruebas gratuitas y restauración de compras sin necesidad de registro, Tierra utiliza <strong>RevenueCat</strong> con un identificador anónimo de usuario y los recibos de compra de Google Play.
-      </p>
+        <h2>4. Data Deletion &amp; Your Rights</h2>
+        <p>Because your journal, favorites, and voice recordings live exclusively on your device, you can permanently erase all data at any time by clearing the app’s storage or uninstalling Tierra.</p>
 
-      <h2>3. Aviso de bienestar (no sustituye atención médica)</h2>
-      <p>
-        Tierra ofrece frases de reflexión y regulación emocional para el bienestar personal. <strong>No</strong> sustituye psicoterapia profesional, diagnóstico médico ni atención en crisis. Ante una emergencia, comunícate con los servicios de emergencia locales.
-      </p>
+        <h2>5. Terms of Use</h2>
+        <ul>
+          <li>Tierra’s phrases, audio tracks, and visual designs are licensed for personal use (Extra VIP includes permission to share 5-phrase homework packs with therapy clients).</li>
+          <li>Scraping, reselling, or redistributing Tierra’s phrase library in competing products is prohibited.</li>
+        </ul>
 
-      <h2>4. Eliminación de datos y derechos</h2>
-      <p>
-        Al almacenarse localmente en tu dispositivo, puedes borrar todos tus datos en cualquier momento eliminando los datos de la aplicación desde Ajustes de Android o desinstalando Tierra. Para consultas sobre privacidad, escríbenos a <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.
-      </p>
+        <h2>6. Contact &amp; Support</h2>
+        <p>Questions about privacy, subscriptions, or your data? Email us anytime at <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.</p>
+      </section>
 
-      <h2>5. Contacto</h2>
-      <p>
-        Si tienes preguntas sobre esta Política de Privacidad, contáctanos en <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.
-      </p>
-    </section>
+      <!-- ==================== SPANISH ==================== -->
+      <section id="sec-es" class="lang-section" lang="es">
+        <h1>Política de Privacidad y Términos de Uso</h1>
+        <p class="updated">Última actualización: 3 de diciembre de 2026 · Aplicación Tierra (Android e iOS)</p>
+
+        <div class="summary-box">
+          <strong>Resumen de privacidad:</strong> Tierra no exige crear una cuenta, no vende datos personales y no utiliza rastreadores publicitarios. Tu Diario de práctica, frases guardadas, notas de terapia y grabaciones de voz permanecen <strong>100% en tu dispositivo</strong>.
+        </div>
+
+        <h2>1. Datos almacenados localmente en tu dispositivo</h2>
+        <ul>
+          <li><strong>Diario y datos de práctica:</strong> Frases guardadas, reacciones somáticas, entradas del Diario de práctica, notas para terapia, anclas personales y calendario de presencia se guardan únicamente en tu teléfono. No tenemos acceso a tus escritos.</li>
+          <li><strong>Ritual «Suelta a la tierra»:</strong> El texto que escribes para liberar tensión se disuelve al instante y nunca se guarda en ningún sitio.</li>
+          <li><strong>Grabaciones con tu voz («Mi voz»):</strong> El permiso de micrófono se utiliza exclusivamente para grabar y reproducir frases con tu propia voz en tu dispositivo. Nunca se suben a servidores externos.</li>
+          <li><strong>Bloqueo con huella, Face ID o PIN:</strong> Se utiliza la autenticación nativa del sistema operativo. Tierra nunca ve ni almacena tus datos biométricos ni tu código.</li>
+          <li><strong>Apple Health (iOS, opcional):</strong> Si activas la sincronización, Tierra registra tus sesiones de respiración como Minutos de atención plena.</li>
+          <li><strong>Preferencias y recordatorios:</strong> Idioma, atmósfera, música ambiental, horarios de avisos, Campana de presencia y Carta a mi yo futuro se gestionan localmente.</li>
+        </ul>
+
+        <h2>2. Suscripciones y pagos (Free / Pro / Extra VIP)</h2>
+        <p>Tierra ofrece acceso gratuito (Free) y planes <strong>Pro</strong> y <strong>Extra VIP</strong> (Mensual, Anual con prueba gratuita de 5 días y pago único De por vida).</p>
+        <ul>
+          <li>Todos los pagos se procesan de forma segura mediante Google Play o Apple App Store. Nunca recibimos ni guardamos datos de tarjetas bancarias.</li>
+          <li>Para verificar tu suscripción, la prueba gratuita y la opción «Restaurar compras» sin registro, Tierra utiliza RevenueCat con un identificador anónimo de compra.</li>
+          <li>Puedes cancelar en cualquier momento desde los ajustes de Google Play o Apple ID antes de que finalice el periodo de prueba o facturación.</li>
+        </ul>
+
+        <h2>3. Aviso de bienestar (no sustituye atención médica)</h2>
+        <p>Tierra ofrece frases de reflexión y prácticas de respiración para el bienestar personal. <strong>No</strong> sustituye psicoterapia profesional, diagnóstico médico ni atención en crisis.</p>
+        <p>Si atraviesas una emergencia, busca ayuda inmediata: <strong>024</strong> (España), <strong>988</strong> (EE. UU. / Canadá) o los servicios de emergencia locales.</p>
+
+        <h2>4. Eliminación de datos y tus derechos</h2>
+        <p>Al almacenarse toda tu información de forma local en tu teléfono, puedes borrar todos tus datos en cualquier momento limpiando el almacenamiento de la app o desinstalando Tierra.</p>
+
+        <h2>5. Términos de uso</h2>
+        <ul>
+          <li>El contenido de Tierra está destinado al uso personal (Extra VIP permite compartir paquetes de 5 frases con clientes en terapia).</li>
+          <li>Queda prohibida la copia masiva o redistribución comercial de la biblioteca de frases de Tierra.</li>
+        </ul>
+
+        <h2>6. Contacto y soporte</h2>
+        <p>Si tienes dudas sobre privacidad o suscripciones, escríbenos a: <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a>.</p>
+      </section>
+
+    </div>
+    <p class="footer">© 2026 Tierra · <a href="mailto:support.tierra@gmail.com">support.tierra@gmail.com</a></p>
   </main>
+
+  <script>
+    function setLang(lang) {
+      var supported = ['ru', 'en', 'es'];
+      if (supported.indexOf(lang) === -1) lang = 'en';
+      document.documentElement.lang = lang;
+      supported.forEach(function(l) {
+        var sec = document.getElementById('sec-' + l);
+        var btn = document.getElementById('btn-' + l);
+        if (sec) sec.className = 'lang-section' + (l === lang ? ' active' : '');
+        if (btn) btn.className = 'lang-btn' + (l === lang ? ' active' : '');
+      });
+    }
+    (function init() {
+      var nav = (navigator.language || 'en').toLowerCase();
+      if (nav.indexOf('ru') === 0) setLang('ru');
+      else if (nav.indexOf('es') === 0) setLang('es');
+      else setLang('en');
+    })();
+  </script>
 </body>
 </html>
