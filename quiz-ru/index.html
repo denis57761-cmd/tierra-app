@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tierra — Тест: какой у вас тип внутреннего одиночества?</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #EFF3F1;
+    color: #112119;
+  }
+  .font-serif-tierra {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .fade-in {
+    animation: fadeIn 0.35s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .breath-ring {
+    transition: transform 4s ease-in-out, opacity 1s ease;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top bar -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-5 pb-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-8 h-8 rounded-full bg-[#102B1F] text-[#E6C56F] font-serif-tierra font-semibold flex items-center justify-center text-base">T</span>
+      <span class="font-semibold tracking-wide text-sm text-[#102B1F]">TIERRA</span>
+    </div>
+    <div class="flex items-center gap-1 bg-white/80 border border-[#CBD6CF] rounded-full p-1 text-xs font-medium" id="langSwitcher">
+      <button type="button" data-lang="ru" class="lang-btn px-2.5 py-1 rounded-full transition">RU</button>
+      <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition">EN</button>
+      <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-full transition">ES</button>
+      <button type="button" data-lang="pt" class="lang-btn px-2.5 py-1 rounded-full transition">PT</button>
+    </div>
+  </header>
+
+  <!-- Main container -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-4 flex flex-col justify-center">
+    <div id="appRoot" class="w-full"></div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#102B1F] text-[#F8F1DE] text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+<script>
+(function() {
+  const DATA = {
+    ru: {
+      badge: "От боли одиночества → к целостности и опоре · 90 секунд",
+      heroTitle: "Какой у вас тип внутреннего одиночества?",
+      heroSub: "Даже если вы в отношениях, среди людей или в сотне чатов — внутри может жить тихая пустота. Пройдите 10 бережных вопросов, чтобы увидеть свой профиль, попробовать первую 2-минутную практику и получить личный маршрут к целостности и спокойной самодостаточности.",
+      startBtn: "Начать тест (10 вопросов)",
+      trustNote: "Без регистрации, спама и скрытых списаний · Результат сразу на экране",
+      backBtn: "← Назад",
+      stepOf: (i, n) => `Вопрос ${i} из ${n}`,
+      resultBadge: "Ваш профиль внутреннего одиночества",
+      practiceTitle: "Бесплатная опора прямо сейчас (3× вслух на выдохе)",
+      practiceHint: "Прочитайте фразу медленно вслух и нажимайте кнопку после каждого раза:",
+      tapBtn: (c) => c >= 3 ? "Вы сделали это · Стало чуть тише ✓" : `Прочитано вслух: ${c} из 3`,
+      breathBtnStart: "▶ Включить тихое дыхание 4–2–6 (1 мин)",
+      breathBtnStop: "■ Остановить дыхание",
+      breathPhases: ["Спокойный вдох… (4 сек)", "Мягкая пауза… (2 сек)", "Длинный тёплый выдох… (6 сек)"],
+      openAppTitle: "Ваш 6-месячный маршрут в Tierra",
+      openAppDesc: "Приложение откроется сразу на вашей стартовой теме и неделе 24-недельного маршрута целостности. 7 дней бесплатно полный доступ Extra VIP (0 ₽) · На 6-й день напомним за 24 ч · С 8-го дня Pro за 299 ₽/мес, отмена в 1 касание.",
+      deepBtn: (lbl) => `Открыть в Tierra: ${lbl} →`,
+      pathBtn: "Открыть 6-месячный маршрут →",
+      siteBtn: "Скачать Tierra (Android / iOS)",
+      copyBtn: "Скопировать мой результат",
+      retakeBtn: "Пройти тест заново",
+      copiedToast: "Результат скопирован — можно сохранить в заметки",
+      deepLinkToast: "Открываем приложение Tierra… Если оно ещё не установлено, нажмите «Скачать Tierra» ниже.",
+      questions: [
+        { q: "Когда чувство одиночества накрывает сильнее всего?", opts: [
+          { t: "Даже рядом с партнёром, семьёй или в компании", k: "partner" },
+          { t: "Вечером в тишине — рука сразу тянется к телефону", k: "digital" },
+          { t: "Когда важный человек долго не отвечает на сообщение", k: "external" },
+          { t: "После того как всех поддержал(а) и остался(лась) без сил", k: "strong" }
+        ]},
+        { q: "Что вы чаще всего делаете в первые 5 минут, когда внутри становится пусто?", opts: [
+          { t: "Ухожу в ленту, сторис, чаты или сериал фоном", k: "digital" },
+          { t: "Подстраиваюсь под близких, лишь бы не было дистанции", k: "partner" },
+          { t: "Проверяю мессенджеры и жду хоть какого-то знака", k: "external" },
+          { t: "Загружаю себя делами и делаю вид, что всё в порядке", k: "strong" }
+        ]},
+        { q: "Как часто возникает мысль «меня на самом деле никто не понимает»?", opts: [
+          { t: "Почти каждый день, даже среди близких", k: "partner" },
+          { t: "Особенно остро поздно вечером перед экраном", k: "digital" },
+          { t: "Когда не получаю отклика и тепла, которого ждал(а)", k: "external" },
+          { t: "Редко признаюсь в этом — привык(ла) справляться сам(а)", k: "strong" }
+        ]},
+        { q: "Как вы чувствуете себя после 30 минут в соцсетях или переписках?", opts: [
+          { t: "Внутри становится ещё холоднее и пустее", k: "digital" },
+          { t: "Сравниваю себя и начинаю сомневаться в своей ценности", k: "external" },
+          { t: "Хочется закрыться от всех — устаю от поверхностного шума", k: "strong" },
+          { t: "Ищу там живое тепло, которого не хватает дома", k: "partner" }
+        ]},
+        { q: "Замечаете ли вы, что в отношениях часто умалчиваете о своих желаниях?", opts: [
+          { t: "Да, боюсь показаться неудобным(ой) и потерять контакт", k: "partner" },
+          { t: "Да, легче всё сделать самому(ой), чем просить", k: "strong" },
+          { t: "Жду, что близкий сам догадается, и обижаюсь, если нет", k: "external" },
+          { t: "Проще отвлечься в телефон, чем начинать трудный разговор", k: "digital" }
+        ]},
+        { q: "Где в теле чаще всего живёт это состояние?", opts: [
+          { t: "Тяжесть или холодная пустота в груди", k: "partner" },
+          { t: "Перегруженная голова и усталые глаза от экрана", k: "digital" },
+          { t: "Тревожное сжатие в животе или ком в горле", k: "external" },
+          { t: "Каменные плечи и ощущение, что нельзя расслабиться", k: "strong" }
+        ]},
+        { q: "Что труднее всего в том, чтобы провести вечер наедине с собой без телефона?", opts: [
+          { t: "Тревожная тишина, от которой хочется сбежать в шум", k: "digital" },
+          { t: "Ощущение, что я никому по-настоящему не нужен(на)", k: "external" },
+          { t: "Поднимается накопленная усталость и грусть", k: "strong" },
+          { t: "Чувство разрыва: вроде есть люди, но нет глубокой близости", k: "partner" }
+        ]},
+        { q: "Чего вы больше всего хотите через 6 месяцев?", opts: [
+          { t: "Оставаться собой и чувствовать тепло в отношениях", k: "partner" },
+          { t: "Спокойно откладывать телефон и отдыхать в тишине", k: "digital" },
+          { t: "Иметь твёрдую опору внутри, не завися от чужих реакций", k: "external" },
+          { t: "Разрешить себе быть живым(ой), а не только «сильным(ой)»", k: "strong" }
+        ]},
+        { q: "Сколько времени в день реально готовы уделять себе без насилия?", opts: [
+          { t: "2–3 минуты вечером перед сном", k: "digital" },
+          { t: "5 минут в день + SOS в острый момент", k: "external" },
+          { t: "Короткая утренняя опора и 1 тема в неделю", k: "strong" },
+          { t: "Готов(а) идти системно шаг за шагом 6 месяцев", k: "partner" }
+        ]},
+        { q: "Какая фраза сейчас откликается глубже всего?", opts: [
+          { t: "«Мне можно сохранять границы и оставаться в любви»", k: "partner" },
+          { t: "«Тишина без уведомлений — не отвержение, а дом»", k: "digital" },
+          { t: "«Моя ценность не зависит от чужого ответа»", k: "external" },
+          { t: "«Мне не нужно держать весь мир на своих плечах»", k: "strong" }
+        ]}
+      ],
+      profiles: {
+        partner: {
+          title: "Одиночество в паре",
+          desc: "Вы можете быть рядом с людьми, но внутри ощущается тонкая стеклянная стена: слишком много сил уходит на то, чтобы быть удобным(ой) и не потерять связь, из-за чего теряется контакт с собой.",
+          phrase: "«Я могу оставаться в контакте с собой и сохранять свои границы — даже рядом с самыми близкими.»",
+          themeCode: "V10",
+          themeLabel: "25 · Личные границы",
+          startWeek: "Месяц 3 · Границы без чувства вины (и старт с Недели 1)"
+        },
+        digital: {
+          title: "Вечерняя тишина и одиночество в сети",
+          desc: "Днём вас держит ритм задач, но вечером в тишине рука сама тянется к экрану. Сотни чатов и лента дают иллюзию контакта на секунду, а после оставляют ещё более холодное чувство пустоты.",
+          phrase: "«Тишина без уведомлений — не отвержение. В этой тишине я бережно возвращаюсь к себе.»",
+          themeCode: "E34",
+          themeLabel: "68 · Одиночество в сети",
+          startWeek: "Месяц 1 · Неделя 2 (Вечерний выдох вместо ленты)"
+        },
+        external: {
+          title: "Поиск опоры вовне",
+          desc: "Ваше внутреннее спокойствие сейчас слишком сильно привязано к чужому тону, скорости ответа или одобрению. Когда человек отдаляется, внутри мгновенно включается тревога брошенности.",
+          phrase: "«Мне не нужно ждать, пока кто-то догадается о моей боли. Прямо сейчас я сам(а) на своей стороне.»",
+          themeCode: "V13",
+          themeLabel: "28 · Отношения с собой",
+          startWeek: "Месяц 2 · Контакт с собой и Месяц 4 · Внутренний взрослый"
+        },
+        strong: {
+          title: "Тихая усталость сильного",
+          desc: "Вы привыкли справляться самостоятельно и быть опорой для других, но внутри накопилось глубокое одиночество человека, которому некому показать свою усталость и слабость.",
+          phrase: "«Мне не нужно держать всё в одиночку. Я имею право на тишину, тепло и бережность к себе.»",
+          themeCode: "F01",
+          themeLabel: "05 · Отношения с жизнью",
+          startWeek: "Месяц 1 · Возвращение в тело и Месяц 6 · Целостность"
+        }
+      }
+    },
+    en: {
+      badge: "From inner loneliness → to wholeness & steadiness · 90 sec",
+      heroTitle: "What is your pattern of inner loneliness?",
+      heroSub: "Even inside a relationship, surrounded by people, or scrolling through dozens of chats, a quiet emptiness can linger. Answer 10 gentle questions to see your pattern, feel a 2-minute grounding shift, and map your path toward wholeness and calm self-sufficiency.",
+      startBtn: "Start Quiz (10 questions)",
+      trustNote: "No sign-up, no spam, no hidden charges · Instant result",
+      backBtn: "← Back",
+      stepOf: (i, n) => `Question ${i} of ${n}`,
+      resultBadge: "Your inner loneliness profile",
+      practiceTitle: "Free grounding anchor right now (3× aloud on exhale)",
+      practiceHint: "Read this line slowly out loud and tap after each time:",
+      tapBtn: (c) => c >= 3 ? "Done · Notice the quiet shift ✓" : `Spoken aloud: ${c} of 3`,
+      breathBtnStart: "▶ Start gentle 4–2–6 breathing (1 min)",
+      breathBtnStop: "■ Stop breathing guide",
+      breathPhases: ["Gentle inhale… (4s)", "Soft pause… (2s)", "Long warm exhale… (6s)"],
+      openAppTitle: "Your 6-Month Wholeness Path in Tierra",
+      openAppDesc: "Tierra opens directly to your matched topic and 24-week wholeness roadmap. 7 days free full Extra VIP access ($0) · Day 6 reminder 24h before · Day 8 renews as Pro Monthly ($6.99/mo), cancel in 1 tap.",
+      deepBtn: (lbl) => `Open in Tierra: ${lbl} →`,
+      pathBtn: "Open 6-Month Roadmap →",
+      siteBtn: "Get Tierra App (Android / iOS)",
+      copyBtn: "Copy my result",
+      retakeBtn: "Retake quiz",
+      copiedToast: "Result copied to clipboard",
+      deepLinkToast: "Opening Tierra app… If not installed yet, tap Get Tierra App below.",
+      questions: [
+        { q: "When does inner loneliness hit the hardest?", opts: [
+          { t: "Even right next to my partner, family, or friends", k: "partner" },
+          { t: "At night in silence — my hand reaches straight for my phone", k: "digital" },
+          { t: "When someone important takes a long time to reply", k: "external" },
+          { t: "After supporting everyone else and feeling completely drained", k: "strong" }
+        ]},
+        { q: "What do you usually do in the first 5 minutes of emptiness?", opts: [
+          { t: "Scroll feeds, stories, chats, or play background videos", k: "digital" },
+          { t: "Adapt to others so there is no distance or conflict", k: "partner" },
+          { t: "Keep checking messages waiting for a sign of warmth", k: "external" },
+          { t: "Bury myself in tasks and act like everything is fine", k: "strong" }
+        ]},
+        { q: "How often does the thought 'nobody truly understands me' appear?", opts: [
+          { t: "Almost daily, even around people I love", k: "partner" },
+          { t: "Sharpest late at night in front of a glowing screen", k: "digital" },
+          { t: "Whenever I don't receive the warmth I hoped for", k: "external" },
+          { t: "I rarely admit it — I'm used to handling everything alone", k: "strong" }
+        ]},
+        { q: "How do you feel after 30 minutes on social media or messaging apps?", opts: [
+          { t: "Even colder and emptier inside than before", k: "digital" },
+          { t: "Comparing myself and doubting my own worth", k: "external" },
+          { t: "Exhausted by surface-level noise and wanting to withdraw", k: "strong" },
+          { t: "Looking for real warmth that feels missing at home", k: "partner" }
+        ]},
+        { q: "Do you hold back your true needs to keep relationships smooth?", opts: [
+          { t: "Yes, I fear being inconvenient or losing closeness", k: "partner" },
+          { t: "Yes, it feels easier to do it all myself than to ask", k: "strong" },
+          { t: "I hope they will guess, and hurt quietly when they don't", k: "external" },
+          { t: "It's easier to zone out on my phone than talk it through", k: "digital" }
+        ]},
+        { q: "Where in your body does this feeling live most often?", opts: [
+          { t: "Heaviness or cold emptiness in the chest", k: "partner" },
+          { t: "An overstimulated mind and tired eyes from screens", k: "digital" },
+          { t: "Anxious tightness in the stomach or throat", k: "external" },
+          { t: "Rigid shoulders and an inability to truly exhale", k: "strong" }
+        ]},
+        { q: "What feels hardest about spending an evening alone without your phone?", opts: [
+          { t: "Restless silence that makes me want to escape into noise", k: "digital" },
+          { t: "Feeling unseen or unimportant to anyone", k: "external" },
+          { t: "Stored exhaustion and sadness rising to the surface", k: "strong" },
+          { t: "The gap between having people around and feeling truly met", k: "partner" }
+        ]},
+        { q: "What do you want most 6 months from now?", opts: [
+          { t: "To stay myself while feeling warm closeness in relationships", k: "partner" },
+          { t: "To put my phone down calmly and enjoy quiet evenings", k: "digital" },
+          { t: "Solid inner steadiness independent of others' reactions", k: "external" },
+          { t: "Permission to be human and rest, not just 'the strong one'", k: "strong" }
+        ]},
+        { q: "How much daily time feels realistic without forcing yourself?", opts: [
+          { t: "2–3 quiet minutes before sleep", k: "digital" },
+          { t: "5 minutes daily + a 2-minute SOS when a wave hits", k: "external" },
+          { t: "A brief morning anchor and 1 focused week at a time", k: "strong" },
+          { t: "Steady step-by-step rhythm over 6 months", k: "partner" }
+        ]},
+        { q: "Which sentence resonates deepest right now?", opts: [
+          { t: "“I can keep my boundaries and still stay in love.”", k: "partner" },
+          { t: "“Silence without notifications is not rejection — it is home.”", k: "digital" },
+          { t: "“My worth does not depend on someone else's reply.”", k: "external" },
+          { t: "“I don't have to carry the whole world alone.”", k: "strong" }
+        ]}
+      ],
+      profiles: {
+        partner: {
+          title: "Loneliness Inside Connection",
+          desc: "You can be surrounded by people yet feel a thin glass wall inside: too much energy goes into staying agreeable and avoiding distance, which quietly disconnects you from yourself.",
+          phrase: "“I can stay in touch with myself and keep my boundaries — even beside those I love most.”",
+          themeCode: "V10",
+          themeLabel: "25 · Personal Boundaries",
+          startWeek: "Month 3 · Boundaries Without Guilt (starting at Week 1)"
+        },
+        digital: {
+          title: "Evening Silence & Digital Loneliness",
+          desc: "Daytime tasks keep you moving, but once evening quiet arrives, your hand reaches for the screen. Endless feeds simulate closeness for seconds, then leave a colder ache behind.",
+          phrase: "“Silence without notifications is not rejection. In this silence, I gently return to myself.”",
+          themeCode: "E34",
+          themeLabel: "68 · Digital Loneliness",
+          startWeek: "Month 1 · Week 2 (Evening exhale instead of scrolling)"
+        },
+        external: {
+          title: "Leaning Outside for Steadiness",
+          desc: "Your calm currently rises and falls with someone else's tone, reply speed, or approval. When others pull back, an old alarm of abandonment lights up immediately.",
+          phrase: "“I do not have to wait for anyone to guess my pain. Right now, I am on my own side.”",
+          themeCode: "V13",
+          themeLabel: "28 · Relationship with Myself",
+          startWeek: "Month 2 · Self-Contact & Month 4 · Inner Adult"
+        },
+        strong: {
+          title: "Quiet Fatigue of the Strong One",
+          desc: "You are used to carrying everything and supporting others, yet underneath lives the quiet loneliness of someone who rarely feels safe enough to lean back.",
+          phrase: "“I do not have to carry everything alone. I am allowed quiet, warmth, and gentleness.”",
+          themeCode: "F01",
+          themeLabel: "04 · Relationship with Life",
+          startWeek: "Month 1 · Body Calm & Month 6 · Wholeness"
+        }
+      }
+    },
+    es: {
+      badge: "De la soledad → a tu plenitud y sostén · 90 seg",
+      heroTitle: "¿Cuál es tu patrón de soledad interior?",
+      heroSub: "Incluso en pareja, rodeado de gente o con cien chats abiertos, puede habitar un vacío silencioso. Responde 10 preguntas suaves para ver tu patrón, probar una práctica de 2 minutos y recibir tu ruta hacia la plenitud y una autosuficiencia serena.",
+      startBtn: "Comenzar test (10 preguntas)",
+      trustNote: "Sin registro ni cobros ocultos · Resultado inmediato",
+      backBtn: "← Atrás",
+      stepOf: (i, n) => `Pregunta ${i} de ${n}`,
+      resultBadge: "Tu perfil de soledad interior",
+      practiceTitle: "Ancla gratuita ahora mismo (3× en voz alta al exhalar)",
+      practiceHint: "Lee la frase despacio en voz alta y pulsa después de cada vez:",
+      tapBtn: (c) => c >= 3 ? "Listo · Siente la calma ✓" : `Leído en voz alta: ${c} de 3`,
+      breathBtnStart: "▶ Respiración suave 4–2–6 (1 min)",
+      breathBtnStop: "■ Detener respiración",
+      breathPhases: ["Inhala suave… (4 s)", "Pausa… (2 s)", "Exhala largo… (6 s)"],
+      openAppTitle: "Tu ruta de 6 meses en Tierra",
+      openAppDesc: "Tierra se abrirá directo en tu tema inicial y la ruta de 24 semanas. 7 días gratis con acceso completo Extra VIP ($0) · Aviso el día 6 · Desde el día 8 pasa a Pro ($6.99/mes), cancela en 1 toque.",
+      deepBtn: (lbl) => `Abrir en Tierra: ${lbl} →`,
+      pathBtn: "Abrir ruta de 6 meses →",
+      siteBtn: "Descargar Tierra (Android / iOS)",
+      copyBtn: "Copiar mi resultado",
+      retakeBtn: "Repetir test",
+      copiedToast: "Resultado copiado",
+      deepLinkToast: "Abriendo Tierra… Si aún no la tienes instalada, pulsa Descargar Tierra abajo.",
+      questions: null,
+      profiles: {
+        partner: { title: "Soledad en pareja", desc: "Puedes estar acompañado y aun así sentir un muro invisible: cedes demasiado para no perder el vínculo y terminas desconectándote de ti.", phrase: "«Puedo seguir en contacto conmigo y cuidar mis límites, incluso junto a quienes más quiero.»", themeCode: "V10", themeLabel: "25 · Límites personales", startWeek: "Mes 3 · Límites sin culpa" },
+        digital: { title: "Silencio nocturno y soledad digital", desc: "De noche tu mano busca la pantalla, pero las redes y chats solo calman 30 segundos y luego dejan un vacío más frío.", phrase: "«El silencio sin notificaciones no es rechazo. En este silencio vuelvo a mí.»", themeCode: "E34", themeLabel: "68 · Soledad digital", startWeek: "Mes 1 · Semana 2 (Exhalación en lugar de scroll)" },
+        external: { title: "Búsqueda de apoyo afuera", desc: "Tu calma depende demasiado de la respuesta o el tono ajeno; cuando alguien tarda, se activa la ansiedad de abandono.", phrase: "«No necesito esperar a que alguien adivine mi dolor. Ahora mismo estoy de mi lado.»", themeCode: "V13", themeLabel: "28 · Relación conmigo mismo", startWeek: "Mes 2 · Contacto interior y Mes 4 · Adulto interior" },
+        strong: { title: "Cansancio silencioso del fuerte", desc: "Sostienes a todos y resuelves solo, pero por dentro crece la soledad de quien casi nunca se permite apoyarse.", phrase: "«No tengo que sostenerlo todo solo. Merezco calma, calidez y descanso.»", themeCode: "F01", themeLabel: "04 · Relación con la vida", startWeek: "Mes 1 · Cuerpo y Mes 6 · Plenitud" }
+      }
+    },
+    pt: {
+      badge: "Da solidão → à plenitude e apoio interno · 90 seg",
+      heroTitle: "Qual é o seu padrão de solidão interior?",
+      heroSub: "Mesmo em um relacionamento, perto de pessoas ou em dezenas de conversas, um vazio silencioso pode existir. Responda 10 perguntas suaves para ver seu padrão, sentir uma prática de 2 minutos e receber seu caminho rumo à plenitude e autossuficiência serena.",
+      startBtn: "Iniciar teste (10 perguntas)",
+      trustNote: "Sem cadastro nem cobranças ocultas · Resultado imediato",
+      backBtn: "← Voltar",
+      stepOf: (i, n) => `Pergunta ${i} de ${n}`,
+      resultBadge: "Seu perfil de solidão interior",
+      practiceTitle: "Âncora gratuita agora (3× em voz alta ao expirar)",
+      practiceHint: "Leia devagar em voz alta e toque após cada vez:",
+      tapBtn: (c) => c >= 3 ? "Feito · Sinta a calma ✓" : `Lido em voz alta: ${c} de 3`,
+      breathBtnStart: "▶ Respiração suave 4–2–6 (1 min)",
+      breathBtnStop: "■ Parar respiração",
+      breathPhases: ["Inspire suave… (4 s)", "Pausa… (2 s)", "Expire longo… (6 s)"],
+      openAppTitle: "Sua rota de 6 meses no Tierra",
+      openAppDesc: "O Tierra abre direto no seu tema inicial e na rota de 24 semanas. 7 dias grátis com acesso completo Extra VIP ($0) · Aviso no dia 6 · A partir do dia 8 muda para Pro ($6.99/mês), cancele em 1 toque.",
+      deepBtn: (lbl) => `Abrir no Tierra: ${lbl} →`,
+      pathBtn: "Abrir rota de 6 meses →",
+      siteBtn: "Baixar Tierra (Android / iOS)",
+      copyBtn: "Copiar meu resultado",
+      retakeBtn: "Refazer teste",
+      copiedToast: "Resultado copiado",
+      deepLinkToast: "Abrindo o Tierra… Se ainda não instalou, toque em Baixar Tierra abaixo.",
+      questions: null,
+      profiles: {
+        partner: { title: "Solidão a dois", desc: "Você pode estar acompanhado e ainda sentir um vidro invisível: adapta-se demais para não perder o vínculo e se desconecta de si.", phrase: "“Posso manter contato comigo e preservar meus limites — mesmo ao lado de quem mais amo.”", themeCode: "V10", themeLabel: "25 · Limites Pessoais", startWeek: "Mês 3 · Limites sem culpa" },
+        digital: { title: "Silêncio noturno e solidão digital", desc: "À noite a mão busca o celular, mas o feed só distrai por segundos e depois aprofunda o vazio interior.", phrase: "“O silêncio sem notificações não é rejeição. Nesse silêncio, eu retorno a mim.”", themeCode: "E34", themeLabel: "68 · Solidão digital", startWeek: "Mês 1 · Semana 2 (Expiração no lugar do feed)" },
+        external: { title: "Busca de apoio lá fora", desc: "Sua paz oscila demais conforme a resposta ou o tom do outro; quando alguém demora, acende o medo do abandono.", phrase: "“Não preciso esperar que alguém adivinhe minha dor. Agora mesmo, estou do meu lado.”", themeCode: "V13", themeLabel: "28 · Relação Comigo Mesmo", startWeek: "Mês 2 · Contato interno e Mês 4 · Adulto interior" },
+        strong: { title: "Cansaço silencioso de quem é forte", desc: "Você sustenta tudo e todos, mas por dentro cresce a solidão de quem raramente se permite descansar e ser acolhido.", phrase: "“Não preciso carregar tudo sozinho. Eu mereço calma, calor e cuidado.”", themeCode: "F01", themeLabel: "04 · Relação com a Vida", startWeek: "Mês 1 · Corpo e Mês 6 · Plenitude" }
+      }
+    }
+  };
+
+  // Fill ES/PT questions cleanly so all 4 languages are 100% localized
+  DATA.es.questions = [
+    { q: "¿Cuándo se siente más fuerte la soledad interior?", opts: [
+      { t: "Incluso junto a mi pareja, familia o amigos", k: "partner" },
+      { t: "De noche en silencio: mi mano busca el teléfono", k: "digital" },
+      { t: "Cuando alguien importante tarda en responder", k: "external" },
+      { t: "Tras sostener a todos y quedarme sin energía", k: "strong" }
+    ]},
+    { q: "¿Qué haces en los primeros 5 minutos cuando llega el vacío?", opts: [
+      { t: "Entro al feed, historias o chats sin parar", k: "digital" },
+      { t: "Me adapto al otro para evitar distancia", k: "partner" },
+      { t: "Reviso mensajes esperando una señal de cariño", k: "external" },
+      { t: "Me lleno de tareas y finjo que todo está bien", k: "strong" }
+    ]},
+    { q: "¿Con qué frecuencia piensas «nadie me entiende de verdad»?", opts: [
+      { t: "Casi a diario, incluso acompañado", k: "partner" },
+      { t: "Sobre todo de noche frente a la pantalla", k: "digital" },
+      { t: "Cuando no recibo la respuesta que esperaba", k: "external" },
+      { t: "Casi nunca lo digo: estoy acostumbrado a poder solo", k: "strong" }
+    ]},
+    { q: "¿Cómo te sientes tras 30 minutos en redes sociales?", opts: [
+      { t: "Más frío y vacío por dentro que antes", k: "digital" },
+      { t: "Comparándome y dudando de mi valor", k: "external" },
+      { t: "Agotado por el ruido superficial", k: "strong" },
+      { t: "Buscando una calidez que me falta en casa", k: "partner" }
+    ]},
+    { q: "¿Callas tus necesidades para no incomodar a tus cercanos?", opts: [
+      { t: "Sí, temo perder la cercanía si pongo límites", k: "partner" },
+      { t: "Sí, prefiero hacerlo todo solo antes que pedir", k: "strong" },
+      { t: "Espero que adivinen y me duele si no lo hacen", k: "external" },
+      { t: "Me resulta más fácil distraerme con el móvil", k: "digital" }
+    ]},
+    { q: "¿Dónde vive más esta sensación en tu cuerpo?", opts: [
+      { t: "Pesadez o vacío frío en el pecho", k: "partner" },
+      { t: "Mente saturada y ojos cansados de pantallas", k: "digital" },
+      { t: "Nudo en el estómago o en la garganta", k: "external" },
+      { t: "Hombros tensos sin poder soltar el control", k: "strong" }
+    ]},
+    { q: "¿Qué cuesta más de pasar una noche a solas sin teléfono?", opts: [
+      { t: "El silencio inquieto del que quiero escapar", k: "digital" },
+      { t: "Sentir que no le importo de verdad a nadie", k: "external" },
+      { t: "Que suba todo el cansancio acumulado", k: "strong" },
+      { t: "Notar que hay gente pero falta intimidad real", k: "partner" }
+    ]},
+    { q: "¿Qué deseas lograr en los próximos 6 meses?", opts: [
+      { t: "Ser yo mismo con calidez dentro de mis relaciones", k: "partner" },
+      { t: "Dejar el teléfono con paz y disfrutar el silencio", k: "digital" },
+      { t: "Tener una base firme sin depender del otro", k: "external" },
+      { t: "Permitirme descansar y no ser siempre el fuerte", k: "strong" }
+    ]},
+    { q: "¿Cuánto tiempo diario real puedes dedicarte sin presión?", opts: [
+      { t: "2–3 minutos tranquilos antes de dormir", k: "digital" },
+      { t: "5 minutos al día + SOS cuando llegue una ola", k: "external" },
+      { t: "Un ancla breve por la mañana cada semana", k: "strong" },
+      { t: "Un camino constante paso a paso de 6 meses", k: "partner" }
+    ]},
+    { q: "¿Qué frase resuena más profundo hoy?", opts: [
+      { t: "«Puedo cuidar mis límites y seguir amando.»", k: "partner" },
+      { t: "«El silencio sin notificaciones no es rechazo.»", k: "digital" },
+      { t: "«Mi valor no depende de la respuesta ajena.»", k: "external" },
+      { t: "«No tengo que cargar el mundo solo.»", k: "strong" }
+    ]}
+  ];
+
+  DATA.pt.questions = [
+    { q: "Quando a solidão interior bate mais forte?", opts: [
+      { t: "Mesmo ao lado do parceiro, família ou amigos", k: "partner" },
+      { t: "À noite no silêncio: a mão vai direto ao celular", k: "digital" },
+      { t: "Quando alguém importante demora para responder", k: "external" },
+      { t: "Depois de apoiar todo mundo e ficar sem energia", k: "strong" }
+    ]},
+    { q: "O que você faz nos primeiros 5 minutos de vazio?", opts: [
+      { t: "Rolo o feed, stories ou conversas sem parar", k: "digital" },
+      { t: "Me adapto aos outros para evitar distância", k: "partner" },
+      { t: "Checo mensagens esperando algum sinal de afeto", k: "external" },
+      { t: "Me encho de tarefas e finjo que está tudo bem", k: "strong" }
+    ]},
+    { q: "Com que frequência surge o pensamento «ninguém me entende de verdade»?", opts: [
+      { t: "Quase todo dia, mesmo acompanhado", k: "partner" },
+      { t: "Mais forte à noite diante da tela", k: "digital" },
+      { t: "Quando não recebo o retorno que esperava", k: "external" },
+      { t: "Quase nunca admito: acostumei a dar conta sozinho", k: "strong" }
+    ]},
+    { q: "Como você se sente após 30 minutos nas redes sociais?", opts: [
+      { t: "Ainda mais frio e vazio por dentro", k: "digital" },
+      { t: "Comparando-me e duvidando do meu valor", k: "external" },
+      { t: "Esgotado pelo ruído superficial", k: "strong" },
+      { t: "Buscando um calor que sinto falta em casa", k: "partner" }
+    ]},
+    { q: "Você guarda suas necessidades para não incomodar?", opts: [
+      { t: "Sim, temo perder o vínculo se colocar limites", k: "partner" },
+      { t: "Sim, é mais fácil fazer tudo sozinho do que pedir", k: "strong" },
+      { t: "Espero que adivinhem e me magoo quando não percebem", k: "external" },
+      { t: "É mais fácil me distrair no celular", k: "digital" }
+    ]},
+    { q: "Onde essa sensação aparece mais no seu corpo?", opts: [
+      { t: "Peso ou vazio frio no peito", k: "partner" },
+      { t: "Mente cheia e olhos cansados da tela", k: "digital" },
+      { t: "Aperto ansioso no estômago ou garganta", k: "external" },
+      { t: "Ombros rígidos sem conseguir relaxar", k: "strong" }
+    ]},
+    { q: "O que é mais difícil em passar uma noite a sós sem celular?", opts: [
+      { t: "O silêncio inquieto do qual quero fugir", k: "digital" },
+      { t: "Sentir que não importo de verdade para ninguém", k: "external" },
+      { t: "O cansaço acumulado vindo à tona", k: "strong" },
+      { t: "Perceber gente ao redor, mas sem intimidade real", k: "partner" }
+    ]},
+    { q: "O que você mais deseja daqui a 6 meses?", opts: [
+      { t: "Ser eu mesmo com calor nas minhas relações", k: "partner" },
+      { t: "Deixar o celular em paz e aproveitar o silêncio", k: "digital" },
+      { t: "Ter uma base firme sem depender do outro", k: "external" },
+      { t: "Permitir-me descansar e não ser sempre o forte", k: "strong" }
+    ]},
+    { q: "Quanto tempo por dia é realista dedicar a si sem cobrança?", opts: [
+      { t: "2–3 minutos calmos antes de dormir", k: "digital" },
+      { t: "5 minutos por dia + SOS quando bater a onda", k: "external" },
+      { t: "Uma âncora breve de manhã a cada semana", k: "strong" },
+      { t: "Uma jornada passo a passo de 6 meses", k: "partner" }
+    ]},
+    { q: "Qual frase toca mais fundo agora?", opts: [
+      { t: "“Posso cuidar dos meus limites e continuar amando.”", k: "partner" },
+      { t: "“O silêncio sem notificações não é rejeição.”", k: "digital" },
+      { t: "“Meu valor não depende da resposta do outro.”", k: "external" },
+      { t: "“Não preciso carregar o mundo sozinho.”", k: "strong" }
+    ]}
+  ];
+
+  const SUPPORTED_LANGS = ['ru', 'en', 'es', 'pt'];
+  const urlParams = new URLSearchParams(window.location.search || '');
+
+  function detectInitialLang() {
+    const qLang = (urlParams.get('lang') || '').trim().toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(qLang)) return qLang;
+    const navLang = ((navigator.language || navigator.userLanguage || '') + '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(navLang)) return navLang;
+    return 'ru';
+  }
+
+  const utmQuery = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+    .map(k => {
+      const v = (urlParams.get(k) || '').trim().slice(0, 64);
+      return v ? `&${k}=${encodeURIComponent(v)}` : '';
+    })
+    .join('');
+
+  let state = {
+    lang: detectInitialLang(),
+    screen: 'intro', // intro | quiz | result
+    qIdx: 0,
+    answers: [],
+    spokenCount: 0,
+    breathing: false,
+    breathPhaseIdx: 0
+  };
+  let breathTimer = null;
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.remove('opacity-0');
+    el.classList.add('opacity-100');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => {
+      el.classList.remove('opacity-100');
+      el.classList.add('opacity-0');
+    }, 2800);
+  }
+
+  function stopBreathing() {
+    state.breathing = false;
+    if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+  }
+
+  function runBreathCycle() {
+    if (!state.breathing) return;
+    const durations = [4000, 2000, 6000];
+    const phaseEl = document.getElementById('breathPhaseText');
+    const ringEl = document.getElementById('breathRing');
+    const t = DATA[state.lang];
+    if (phaseEl) phaseEl.textContent = t.breathPhases[state.breathPhaseIdx];
+    if (ringEl) {
+      ringEl.style.transform = state.breathPhaseIdx === 0 ? 'scale(1.18)' : (state.breathPhaseIdx === 1 ? 'scale(1.18)' : 'scale(0.92)');
+    }
+    const wait = durations[state.breathPhaseIdx];
+    state.breathPhaseIdx = (state.breathPhaseIdx + 1) % 3;
+    breathTimer = setTimeout(runBreathCycle, wait);
+  }
+
+  function computeProfileKey() {
+    const counts = { partner: 0, digital: 0, external: 0, strong: 0 };
+    state.answers.forEach(k => { if (counts[k] !== undefined) counts[k]++; });
+    let best = 'digital', maxV = -1;
+    Object.keys(counts).forEach(k => {
+      if (counts[k] > maxV) { maxV = counts[k]; best = k; }
+    });
+    return best;
+  }
+
+  function updateLangButtons() {
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === state.lang;
+      btn.className = 'lang-btn px-2.5 py-1 rounded-full transition ' + (active ? 'bg-[#102B1F] text-[#F8F1DE]' : 'text-[#4A5E53] hover:text-[#102B1F]');
+    });
+  }
+
+  function render() {
+    document.documentElement.lang = state.lang;
+    updateLangButtons();
+    const root = document.getElementById('appRoot');
+    const t = DATA[state.lang];
+
+    if (state.screen === 'intro') {
+      root.innerHTML = `
+        <section class="fade-in bg-white/90 border border-[#CBD6CF] rounded-3xl p-6 sm:p-10 shadow-sm">
+          <div class="inline-block text-xs font-semibold tracking-wide text-[#144530] bg-[#1F5E43]/10 px-3 py-1 rounded-full mb-5">${t.badge}</div>
+          <h1 class="font-serif-tierra text-3xl sm:text-5xl font-semibold leading-tight text-[#112119] mb-4">${t.heroTitle}</h1>
+          <p class="text-base sm:text-lg text-[#24382E] leading-relaxed mb-8">${t.heroSub}</p>
+          <button type="button" id="startQuizBtn" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#102B1F] hover:bg-[#19402F] text-[#F8F1DE] font-semibold text-base transition shadow-sm">${t.startBtn}</button>
+          <p class="text-xs text-[#4A5E53] mt-5">${t.trustNote}</p>
+        </section>
+      `;
+      document.getElementById('startQuizBtn').addEventListener('click', () => {
+        state.screen = 'quiz';
+        state.qIdx = 0;
+        state.answers = [];
+        render();
+      });
+      return;
+    }
+
+    if (state.screen === 'quiz') {
+      const total = t.questions.length;
+      const item = t.questions[state.qIdx];
+      const pct = Math.round(((state.qIdx + 1) / total) * 100);
+      root.innerHTML = `
+        <section class="fade-in bg-white/95 border border-[#CBD6CF] rounded-3xl p-6 sm:p-9 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <button type="button" id="backQuizBtn" class="text-xs font-medium text-[#4A5E53] hover:text-[#112119]">${t.backBtn}</button>
+            <span class="text-xs font-semibold text-[#144530]">${t.stepOf(state.qIdx + 1, total)}</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#E2EAE5] rounded-full overflow-hidden mb-7">
+            <div class="h-full bg-[#1F5E43] transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+          <h2 class="font-serif-tierra text-2xl sm:text-3xl font-semibold text-[#112119] leading-snug mb-6">${item.q}</h2>
+          <div class="space-y-3" id="optionsWrap">
+            ${item.opts.map((o, i) => `
+              <button type="button" data-key="${o.k}" class="opt-btn w-full text-left px-5 py-4 rounded-2xl border border-[#CBD6CF] bg-[#F8FAF9] hover:bg-[#102B1F] hover:text-[#F8F1DE] hover:border-[#102B1F] text-[#112119] text-sm sm:text-base font-medium transition">
+                ${o.t}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+      document.getElementById('backQuizBtn').addEventListener('click', () => {
+        if (state.qIdx === 0) {
+          state.screen = 'intro';
+        } else {
+          state.qIdx--;
+          state.answers.pop();
+        }
+        render();
+      });
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.answers.push(btn.dataset.key);
+          if (state.qIdx + 1 < total) {
+            state.qIdx++;
+            render();
+          } else {
+            state.screen = 'calculating';
+            state.spokenCount = 0;
+            stopBreathing();
+            render();
+            setTimeout(() => {
+              state.screen = 'result';
+              render();
+            }, 1150);
+          }
+        });
+      });
+      return;
+    }
+
+        if (state.screen === 'calculating') {
+      const calcText = {
+        ru: ['Собираем твой профиль…', 'Подбираем первую фразу и практику под твоё состояние'],
+        en: ['Mapping your profile…', 'Matching your first grounding phrase and 2-minute practice'],
+        es: ['Analizando tu perfil…', 'Eligiendo tu primera frase y práctica de 2 minutos'],
+        pt: ['Montando seu perfil…', 'Escolhendo sua primeira frase e prática de 2 minutos']
+      }[state.lang];
+      root.innerHTML = `
+        <section class="fade-in bg-white/95 border border-[#CBD6CF] rounded-3xl p-10 text-center shadow-sm">
+          <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-[#102B1F]/10 border-2 border-[#1F5E43] flex items-center justify-center text-lg animate-pulse">🌿</div>
+          <h2 class="font-serif-tierra text-2xl sm:text-3xl font-semibold text-[#112119] mb-2">${calcText[0]}</h2>
+          <p class="text-sm text-[#4A5E53]">${calcText[1]}</p>
+        </section>
+      `;
+      return;
+    }
+
+    // Result screen
+    const pKey = computeProfileKey();
+    const prof = t.profiles[pKey];
+    const deepThemeUrl = `tierra://theme/${prof.themeCode}?source=quiz&trial=7d_pro${utmQuery}`;
+    const deepPathUrl = `tierra://path?source=quiz&trial=7d_pro${utmQuery}`;
+
+    root.innerHTML = `
+      <section class="fade-in space-y-5">
+        <div class="bg-white/95 border border-[#CBD6CF] rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#144530] mb-2">${t.resultBadge}</div>
+          <h1 class="font-serif-tierra text-3xl sm:text-4xl font-semibold text-[#112119] mb-3">${prof.title}</h1>
+          <p class="text-sm sm:text-base text-[#24382E] leading-relaxed mb-4">${prof.desc}</p>
+          <div class="text-xs font-medium text-[#144530] bg-[#1F5E43]/10 rounded-xl px-3.5 py-2.5 inline-block">🧭 ${prof.startWeek}</div>
+        </div>
+
+        <!-- Immediate 2-min free grounding practice -->
+        <div class="bg-[#102B1F] text-[#F8F1DE] border border-[#E6C56F]/60 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="text-xs font-semibold text-[#E6C56F] mb-2">${t.practiceTitle}</div>
+          <p class="font-serif-tierra italic text-xl sm:text-2xl leading-relaxed mb-4">${prof.phrase}</p>
+          <p class="text-xs text-[#C4D4CB] mb-4">${t.practiceHint}</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" id="tapSpeakBtn" class="flex-1 px-5 py-3.5 rounded-2xl ${state.spokenCount >= 3 ? 'bg-[#2D6A4F] text-white' : 'bg-[#E6C56F] text-[#102B1F]'} font-semibold text-sm transition">${t.tapBtn(state.spokenCount)}</button>
+            <button type="button" id="breathToggleBtn" class="px-5 py-3.5 rounded-2xl border border-[#E6C56F]/60 text-[#F8F1DE] text-sm font-medium hover:bg-white/10 transition">${state.breathing ? t.breathBtnStop : t.breathBtnStart}</button>
+          </div>
+          ${state.breathing ? `
+            <div class="mt-5 pt-5 border-t border-white/15 flex items-center gap-4">
+              <div id="breathRing" class="breath-ring w-11 h-11 rounded-full bg-[#E6C56F]/25 border border-[#E6C56F] flex items-center justify-center text-sm">🌿</div>
+              <div id="breathPhaseText" class="text-sm font-medium text-[#F8F1DE]">${t.breathPhases[0]}</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Honest bridge into Tierra app with 3-step Trial Timeline + Cold-Traffic Install + Deep Links -->
+        <div class="bg-white/95 border border-[#CBD6CF] rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h2 class="font-serif-tierra text-2xl font-semibold text-[#112119] mb-2">${t.openAppTitle}</h2>
+          <p class="text-sm text-[#24382E] leading-relaxed mb-4">${t.openAppDesc}</p>
+
+          <!-- 3-step transparent 7-day trial timeline -->
+          <div class="bg-[#F4F7F5] border border-[#CBD6CF] rounded-2xl p-4 mb-5 space-y-1.5 text-xs text-[#24382E]">
+            ${state.lang === 'ru' ? `
+              <div class="font-semibold text-[#112119] mb-1">Прозрачная схема без скрытых списаний:</div>
+              <div>● <strong>Сегодня · 0 ₽</strong> — полный доступ Extra VIP (68 тем, медитации, книга)</div>
+              <div>● <strong>День 6 · Напоминание</strong> — предупредим за 24 ч, отмена в 1 нажатие</div>
+              <div>● <strong>День 8 · Pro (299 ₽/мес)</strong> — мягкий переход только на базовый Pro</div>
+            ` : state.lang === 'es' ? `
+              <div class="font-semibold text-[#112119] mb-1">Prueba transparente, sin cargos ocultos:</div>
+              <div>● <strong>Hoy · $0</strong> — acceso total Extra VIP (68 temas, meditaciones, libro)</div>
+              <div>● <strong>Día 6 · Aviso</strong> — recordatorio 24h antes, cancela en 1 toque</div>
+              <div>● <strong>Día 8 · Pro ($6.99/mes)</strong> — cambio suave solo al plan base Pro</div>
+            ` : state.lang === 'pt' ? `
+              <div class="font-semibold text-[#112119] mb-1">Teste transparente, sem cobranças ocultas:</div>
+              <div>● <strong>Hoje · $0</strong> — acesso total Extra VIP (68 temas, meditações, livro)</div>
+              <div>● <strong>Dia 6 · Aviso</strong> — lembrete 24h antes, cancele em 1 toque</div>
+              <div>● <strong>Dia 8 · Pro ($6.99/mês)</strong> — transição suave apenas para o Pro</div>
+            ` : `
+              <div class="font-semibold text-[#112119] mb-1">Transparent trial — zero hidden charges:</div>
+              <div>● <strong>Today · $0</strong> — Full Extra VIP access (68 themes, meditations, book)</div>
+              <div>● <strong>Day 6 · Reminder</strong> — 24h heads-up with 1-tap cancel</div>
+              <div>● <strong>Day 8 · Pro ($6.99/mo)</strong> — Gentle switch to base Pro only</div>
+            `}
+          </div>
+
+          <!-- Primary CTA for new visitors (Install Tierra) + Deep Links for existing users -->
+          <a href="https://denis57761-cmd.github.io/tierra-app/${utmQuery ? '?' + utmQuery.slice(1) : ''}" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-5 py-4 rounded-2xl bg-[#102B1F] hover:bg-[#19402F] text-[#F8F1DE] font-semibold text-sm sm:text-base transition shadow-sm mb-2.5">
+            ${state.lang === 'ru' ? 'Скачать Tierra (Android / iOS) · 7 дней бесплатно →' : state.lang === 'es' ? 'Descargar Tierra (Android / iOS) · 7 días gratis →' : state.lang === 'pt' ? 'Baixar Tierra (Android / iOS) · 7 dias grátis →' : 'Download Tierra (Android / iOS) · 7 Days Free →'}
+          </a>
+          <p class="text-[11.5px] text-[#4A5E53] text-center mb-4">
+            ${state.lang === 'ru'
+              ? `После установки открой тему «${prof.themeLabel}» — или нажми ниже, если Tierra уже на телефоне.`
+              : state.lang === 'es'
+                ? `Tras instalar, abre el tema «${prof.themeLabel}» — o toca abajo si ya tienes Tierra.`
+                : state.lang === 'pt'
+                  ? `Após instalar, abra o tema «${prof.themeLabel}» — ou toque abaixo se já tiver a Tierra.`
+                  : `After installing, open the “${prof.themeLabel}” theme — or tap below if Tierra is already installed.`}
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <a href="${deepThemeUrl}" id="deepThemeLink" class="text-center px-4 py-3 rounded-2xl bg-[#1F5E43]/10 hover:bg-[#1F5E43]/20 text-[#144530] font-semibold text-xs sm:text-sm transition">${t.deepBtn(prof.themeLabel)}</a>
+            <a href="${deepPathUrl}" id="deepPathLink" class="text-center px-4 py-3 rounded-2xl border border-[#CBD6CF] text-[#24382E] hover:bg-[#F4F7F5] font-semibold text-xs sm:text-sm transition">${t.pathBtn}</a>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E2EAE5] text-xs">
+            <button type="button" id="shareQuizBtn" class="font-semibold text-[#144530] hover:text-[#102B1F] underline underline-offset-2">
+              ${state.lang === 'ru' ? '💌 Отправить тест другу' : state.lang === 'es' ? '💌 Compartir test con un amigo' : state.lang === 'pt' ? '💌 Enviar teste a um amigo' : '💌 Share quiz with a friend'}
+            </button>
+            <div class="flex items-center gap-4">
+              <button type="button" id="copyResultBtn" class="text-[#4A5E53] hover:text-[#112119] font-medium">${t.copyBtn}</button>
+              <button type="button" id="retakeBtn" class="text-[#4A5E53] hover:text-[#112119] font-medium">${t.retakeBtn}</button>
+            </div>
+          </div>
+
+          <div id="sharePanel" class="hidden mt-4 p-4 rounded-2xl bg-[#F4F7F5] border border-[#DCE5DF]">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-[#112119]">
+                ${state.lang === 'ru' ? 'Поделиться тестом в соцсетях и мессенджерах' : state.lang === 'es' ? 'Compartir el test' : state.lang === 'pt' ? 'Compartilhar o teste' : 'Share this quiz'}
+              </span>
+              <button type="button" id="closeSharePanelBtn" class="text-xs text-[#4A5E53] hover:text-[#112119] px-2 py-0.5">✕</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
+              <a id="shareTgLink" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#229ED9] hover:opacity-90 text-white transition">✈️ Telegram</a>
+              <a id="shareWaLink" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#25D366] hover:opacity-90 text-white transition">💬 WhatsApp</a>
+              ${state.lang === 'ru'
+                ? '<a id="shareSocial3Link" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#0077FF] hover:opacity-90 text-white transition">💙 ВКонтакте</a>'
+                : '<a id="shareSocial3Link" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#111827] hover:opacity-90 text-white transition">𝕏 Post</a>'}
+              <button type="button" id="shareCopyLinkBtn" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-[#CBD6CF] hover:bg-[#ECF2EE] text-[#112119] transition">
+                ${state.lang === 'ru' ? '🔗 Ссылка' : state.lang === 'es' ? '🔗 Copiar link' : state.lang === 'pt' ? '🔗 Copiar link' : '🔗 Copy link'}
+              </button>
+            </div>
+            <button type="button" id="shareNativeBtn" class="hidden mt-2.5 w-full py-2.5 rounded-xl bg-[#144530]/10 hover:bg-[#144530]/15 text-[#144530] text-xs font-semibold transition">
+              ${state.lang === 'ru' ? '📤 Другие приложения (Instagram, SMS…)' : state.lang === 'es' ? '📤 Más apps (Instagram, SMS…)' : state.lang === 'pt' ? '📤 Mais apps (Instagram, SMS…)' : '📤 More apps (Instagram, SMS…)'}
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+
+    document.getElementById('tapSpeakBtn').addEventListener('click', () => {
+      if (state.spokenCount < 3) state.spokenCount++;
+      render();
+    });
+
+    document.getElementById('breathToggleBtn').addEventListener('click', () => {
+      if (state.breathing) {
+        stopBreathing();
+        render();
+      } else {
+        state.breathing = true;
+        state.breathPhaseIdx = 0;
+        render();
+        runBreathCycle();
+      }
+    });
+
+    ['deepThemeLink', 'deepPathLink'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => showToast(t.deepLinkToast));
+    });
+
+    const shareQuizEl = document.getElementById('shareQuizBtn');
+    const sharePanelEl = document.getElementById('sharePanel');
+    if (shareQuizEl && sharePanelEl) {
+      const isPublicHttp = window.location.protocol === 'https:' && !/googleusercontent|webcontainer|localhost|127\.0\.0\.1/i.test(window.location.hostname);
+      const shareUrl = isPublicHttp
+        ? (window.location.origin + window.location.pathname + '?lang=' + state.lang)
+        : ('https://denis57761-cmd.github.io/tierra-app/quiz/?lang=' + state.lang);
+      const shareMsg = state.lang === 'ru'
+        ? 'Короткий честный тест на 2 минуты: какой у тебя тип одиночества + первая практика вслух 🌿'
+        : state.lang === 'es'
+          ? 'Test breve y honesto de 2 minutos: tu tipo de soledad + primera práctica guiada 🌿'
+          : state.lang === 'pt'
+            ? 'Teste breve e honesto de 2 minutos: seu tipo de solidão + primeira prática guiada 🌿'
+            : 'Short 2-minute honest quiz: your type of loneliness + first spoken grounding practice 🌿';
+      const linkCopiedToast = state.lang === 'ru'
+        ? 'Ссылка на тест скопирована — можно вставить в любой чат'
+        : state.lang === 'es'
+          ? 'Enlace del test copiado'
+          : state.lang === 'pt'
+            ? 'Link do teste copiado'
+            : 'Quiz link copied — ready to paste anywhere';
+
+      const encUrl = encodeURIComponent(shareUrl);
+      const encMsg = encodeURIComponent(shareMsg);
+      const encFull = encodeURIComponent(shareMsg + ' ' + shareUrl);
+
+      document.getElementById('shareTgLink').href = `https://t.me/share/url?url=${encUrl}&text=${encMsg}`;
+      document.getElementById('shareWaLink').href = `https://wa.me/?text=${encFull}`;
+      document.getElementById('shareSocial3Link').href = state.lang === 'ru'
+        ? `https://vk.com/share.php?url=${encUrl}&title=${encMsg}`
+        : `https://twitter.com/intent/tweet?text=${encMsg}&url=${encUrl}`;
+
+      const nativeBtn = document.getElementById('shareNativeBtn');
+      if (navigator.share && nativeBtn) {
+        nativeBtn.classList.remove('hidden');
+        nativeBtn.addEventListener('click', () => {
+          navigator.share({ title: 'Tierra', text: shareMsg, url: shareUrl }).catch(() => {
+            showToast(linkCopiedToast);
+          });
+        });
+      }
+
+      document.getElementById('shareCopyLinkBtn').addEventListener('click', () => {
+        const payload = shareMsg + '\n' + shareUrl;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(() => showToast(linkCopiedToast)).catch(() => fallbackCopy(payload, linkCopiedToast));
+        } else {
+          fallbackCopy(payload, linkCopiedToast);
+        }
+      });
+
+      document.getElementById('closeSharePanelBtn').addEventListener('click', () => {
+        sharePanelEl.classList.add('hidden');
+      });
+
+      shareQuizEl.addEventListener('click', () => {
+        sharePanelEl.classList.toggle('hidden');
+        if (!sharePanelEl.classList.contains('hidden')) {
+          sharePanelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const summary = `Tierra · ${prof.title}\n${prof.phrase}\n${prof.startWeek}\nhttps://denis57761-cmd.github.io/tierra-app/`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(() => showToast(t.copiedToast)).catch(() => fallbackCopy(summary, t.copiedToast));
+      } else {
+        fallbackCopy(summary, t.copiedToast);
+      }
+    });
+
+    document.getElementById('retakeBtn').addEventListener('click', () => {
+      stopBreathing();
+      state.screen = 'intro';
+      state.qIdx = 0;
+      state.answers = [];
+      state.spokenCount = 0;
+      render();
+    });
+  }
+
+  function fallbackCopy(text, toastMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+    showToast(toastMsg);
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.dataset.lang;
+      stopBreathing();
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
