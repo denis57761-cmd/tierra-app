@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Tierra — 60-Second Grounding Check-In & Personal 14-Day Plan</title>
+<style>
+:root{
+  --bg:#0A1A14;--bg2:#122920;--card:#152F25;--card2:#1B3B2E;
+  --gold:#D4AF37;--gold2:#E8C96D;--cream:#F4F1EA;--muted:#A4B8AE;--line:rgba(212,175,55,.26);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;
+  background:radial-gradient(circle at 50% 0%,#16362A 0%,var(--bg) 68%);
+  color:var(--cream);min-height:100vh;display:flex;justify-content:center;padding:16px 14px 48px;
+}
+.shell{width:100%;max-width:480px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--gold)}
+.langs{display:flex;gap:5px;background:rgba(255,255,255,.05);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.langs button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer}
+.langs button.active{background:var(--gold);color:#0A1A14}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.38)}
+.prog{height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s ease}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;line-height:1.25}
+h1{font-size:24px;margin-bottom:10px}
+h2{font-size:21px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:16px}
+.opt{width:100%;text-align:left;background:var(--card2);border:1px solid rgba(255,255,255,.09);color:var(--cream);padding:14px 15px;border-radius:16px;font-size:14px;margin-bottom:10px;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn{width:100%;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0A1A14;font-weight:800;font-size:15px;padding:15px 18px;border-radius:16px;cursor:pointer;margin-top:8px}
+.btn-sec{width:100%;border:1px solid var(--line);background:transparent;color:var(--cream);font-weight:600;font-size:13px;padding:12px 16px;border-radius:14px;cursor:pointer;margin-top:8px}
+.link-muted{display:block;text-align:center;color:var(--muted);font-size:12px;margin-top:12px;cursor:pointer;text-decoration:underline;background:none;border:0;width:100%}
+.pill{display:inline-block;background:rgba(212,175,55,.15);color:var(--gold2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:10px}
+.phrase-box{background:rgba(10,26,20,.65);border-left:3px solid var(--gold);padding:16px;border-radius:14px;font-family:Georgia,serif;font-size:17px;line-height:1.5;margin:14px 0}
+.plan-step{background:var(--card2);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-size:13px;line-height:1.45}
+.plan-step b{color:var(--gold2)}
+.timeline{position:relative;padding-left:24px;margin:16px 0}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--gold)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item:before{content:"";position:absolute;left:-21px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tl-item h3{font-size:14px;color:var(--gold2);margin-bottom:2px}
+.tl-item p{font-size:13px;color:var(--muted);line-height:1.4}
+.anchor-box{background:rgba(212,175,55,.1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:var(--gold2);margin:12px 0}
+.tier{border:1px solid rgba(255,255,255,.12);background:var(--card2);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;position:relative}
+.tier.sel{border:2px solid var(--gold);background:#1C3F31}
+.tier-badge{position:absolute;top:-10px;right:14px;background:var(--gold);color:#0A1A14;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px}
+.tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tier-name{font-weight:700;font-size:15px}
+.tier-mo{font-weight:800;font-size:18px;color:var(--gold2)}
+.tier-yr{font-size:12px;color:var(--muted);margin-top:3px}
+.promo-row{display:flex;gap:8px;margin:12px 0}
+.promo-row input,.email-in{flex:1;background:#0D2119;border:1px solid var(--line);color:var(--cream);padding:11px 12px;border-radius:12px;font-size:13px;width:100%}
+.promo-row button{background:var(--card2);border:1px solid var(--gold);color:var(--gold2);padding:0 14px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer}
+.promo-msg{font-size:12px;color:var(--gold2);margin-bottom:8px;min-height:16px}
+.close-x{float:right;background:rgba(255,255,255,.08);border:0;color:var(--muted);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px}
+.orb-wrap{display:flex;flex-direction:column;align-items:center;margin:18px 0}
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(232,201,109,.45),rgba(212,175,55,.08));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold2);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.92)}45%{transform:scale(1.14)}}
+.modal-bg{position:fixed;inset:0;background:rgba(4,12,9,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1.5px solid var(--gold);border-radius:24px;padding:22px 20px;max-width:440px;width:100%}
+.small-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.4}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">TIERRA</div>
+    <div class="langs" id="langBar">
+      <button data-l="en">EN</button>
+      <button data-l="es">ES</button>
+      <button data-l="pt">PT</button>
+      <button data-l="ru">RU</button>
+    </div>
+  </div>
+  <div class="card" id="app"></div>
+</div>
+
+<div class="modal-bg" id="downsellModal">
+  <div class="modal" id="downsellBody"></div>
+</div>
+
+<script>
+const COPY = {
+  en:{
+    pill:"60-SECOND CHECK-IN · NO TOXIC POSITIVITY",
+    introTitle:"What feels heaviest in your nervous system right now?",
+    introSub:"Answer 3 quick questions to get a grounded therapy phrase, a 3-breath reset, and your 14-day Tierra plan.",
+    startBtn:"Start 60-Second Check-In",
+    qs:[
+      {q:"1 / 3 · What is pulling the most energy today?",opts:[
+        {t:"2 AM overthinking & night anxiety",code:"ANXIETY"},
+        {t:"Hyper-control & carrying everything alone",code:"CONTROL"},
+        {t:"Quiet burnout & harsh inner critic",code:"BURNOUT"},
+        {t:"Feeling lonely even around people",code:"LONELINESS"}
+      ]},
+      {q:"2 / 3 · When does the tension spike hardest?",opts:[
+        {t:"Late evening / scrolling in bed",code:"NIGHT"},
+        {t:"Morning dread before the day starts",code:"MORNING"},
+        {t:"Right after tense conversations",code:"BOUNDARIES"}
+      ]},
+      {q:"3 / 3 · What usually makes typical affirmations fail for you?",opts:[
+        {t:"They feel fake — my mind argues back",code:"HONEST"},
+        {t:"I forget to practice after 2–3 days",code:"HABIT"},
+        {t:"I need a 2-minute physical exhale, not lectures",code:"SOMATIC"}
+      ]}
+    ],
+    phrases:{
+      ANXIETY:"You do not have to solve your whole life before sunrise. You only need to get through tonight gently.",
+      CONTROL:"Putting down what isn't yours to carry is not irresponsibility — it is how your nervous system recovers.",
+      BURNOUT:"Your exhaustion is not a character flaw. Right now you are allowed to exhale and prove nothing.",
+      LONELINESS:"Needing warmth and witness does not make you weak. You can stay on your own side tonight."
+    },
+    orbCue:"4s IN · 6s OUT",
+    s1Title:"Your 14-day grounding plan is ready",
+    s1Point:"Point A from your check-in: release inner tension and step out of survival / hyper-control mode.",
+    s1Steps:[
+      "<b>Days 1–4:</b> 1 grounded systemic phrase (3 min/day) + 2-min haptic exhale anchor",
+      "<b>Days 5–9:</b> 20-minute guided audio meditations (528 Hz bed) + evening nervous-system close",
+      "<b>Days 10–14:</b> Somatic mood tracker + durable inner support without perfectionism"
+    ],
+    emailPh:"Your email for the 7-day trial & plan link",
+    s1Cta:"Unlock my plan",
+    s2Title:"How your 7-day free trial works",
+    tl:[
+      ["Today — $0","Instant full access to 65+ themes, all 11 guided 14-day programs & 20-min meditations."],
+      ["Day 5 — Honest Reminder","We send a clear notification 48 hours before your trial ends."],
+      ["Day 7 — Plan Starts","Continue automatically or cancel in 1 tap anytime."]
+    ],
+    s2Cta:"Start my 7-day free trial ($0)",
+    s3Title:"Choose your access",
+    anchor:"💡 A single therapy session averages $100. Tierra gives you a full year of daily support for half that.",
+    badge:"CHOSEN BY 72% · SAVE 58%",
+    tiers:[
+      {id:"pro_yr",name:"Pro · Annual",mo:"$4.16/mo",yr:"$49.99 billed yearly · 7 days $0",base:49.99,sym:"$"},
+      {id:"vip_yr",name:"Extra VIP · Annual",mo:"$7.50/mo",yr:"$89.99/yr · + 6-month path + Book (Text & Audio)",base:89.99,sym:"$"},
+      {id:"pro_mo",name:"Pro · Monthly",mo:"$9.99/mo",yr:"Billed monthly · cancel anytime",base:9.99,sym:"$"}
+    ],
+    promoPh:"Partner promo code (e.g. PSY-20 or IVANOVA20)",
+    promoBtn:"Apply −20%",
+    promoOk:"Partner −20% discount applied to Annual plan!",
+    promoBad:"Code not recognized — try a therapist partner code (e.g. IVANOVA20).",
+    s3Cta:"Start 7 Days for $0 → Open Tierra",
+    freeLink:"Continue with the free version",
+    dsTitle:"A softer option before you go",
+    dsSub:"If a full annual subscription feels like too much right now, pick a lighter step:",
+    dsA:"Option A · −30% off Annual Pro: $34.99/yr (7-day free trial kept)",
+    dsB:"Option B · Standalone Book (Text + Audio): $9 one-time, no subscription",
+    dsBtnA:"Claim −30% ($34.99/yr)",
+    dsBtnB:"Get the Book Only ($9)",
+    dsFree:"Continue with the free version",
+    friendNote:"🎁 Friend gift link detected — your 7-day calm trial is pre-unlocked."
+  },
+  es:{
+    pill:"TEST DE 60 SEGUNDOS · SIN POSITIVIDAD TÓXICA",
+    introTitle:"¿Qué pesa más en tu sistema nervioso ahora mismo?",
+    introSub:"Responde 3 preguntas rápidas y recibe una frase terapéutica real, 3 exhalaciones guiadas y tu plan de 14 días.",
+    startBtn:"Empezar test de 60 s",
+    qs:[
+      {q:"1 / 3 · ¿Qué te está quitando más energía hoy?",opts:[
+        {t:"Ansiedad nocturna y mente acelerada",code:"ANXIETY"},
+        {t:"Hipercontrol y cargar con todo en silencio",code:"CONTROL"},
+        {t:"Agotamiento y autocrítica constante",code:"BURNOUT"},
+        {t:"Sentirme solo/a incluso rodeado/a de gente",code:"LONELINESS"}
+      ]},
+      {q:"2 / 3 · ¿Cuándo sube más la tensión?",opts:[
+        {t:"De noche, al hacer scroll en la cama",code:"NIGHT"},
+        {t:"Al despertar antes de empezar el día",code:"MORNING"},
+        {t:"Después de conversaciones difíciles",code:"BOUNDARIES"}
+      ]},
+      {q:"3 / 3 · ¿Por qué suelen fallar las afirmaciones comunes?",opts:[
+        {t:"Suenan falsas y mi mente discute con ellas",code:"HONEST"},
+        {t:"Se me olvida practicar tras 2–3 días",code:"HABIT"},
+        {t:"Necesito un respiro físico de 2 min, no sermones",code:"SOMATIC"}
+      ]}
+    ],
+    phrases:{
+      ANXIETY:"No tienes que resolver toda tu vida antes del amanecer. Hoy solo necesitas atravesar esta noche con suavidad.",
+      CONTROL:"Soltar lo que no te corresponde cargar no es irresponsabilidad — es permitir que tu sistema nervioso descanse.",
+      BURNOUT:"Tu cansancio no es debilidad. En este momento puedes exhalar y no demostrar nada a nadie.",
+      LONELINESS:"Necesitar calidez y presencia no te hace débil. Esta noche puedes quedarte de tu propio lado."
+    },
+    orbCue:"4s INHALA · 6s EXHALA",
+    s1Title:"Tu plan de calma para los próximos 14 días está listo",
+    s1Point:"Punto A según tu test: bajar la tensión interna y salir del modo hipercontrol.",
+    s1Steps:[
+      "<b>Días 1–4:</b> Frases sistémicas (3 min/día) + ancla de respiración de 2 minutos",
+      "<b>Días 5–9:</b> Meditaciones guiadas de 20 min (base 528 Hz) + cierre nocturno",
+      "<b>Días 10–14:</b> Registro somático de estado de ánimo y apoyo diario sin perfección"
+    ],
+    emailPh:"Tu email para activar los 7 días gratis",
+    s1Cta:"Ver mi acceso",
+    s2Title:"Así funcionan tus 7 días gratis",
+    tl:[
+      ["Hoy — $0","Acceso completo a 65+ temas, 11 programas de 14 días y meditaciones de 20 min."],
+      ["Día 5 — Recordatorio 48 h antes","Te avisamos antes de cualquier cobro para que decidas con calma."],
+      ["Día 7 — Inicia tu plan","Sigue con tu plan o cancela en 1 toque cuando quieras."]
+    ],
+    s2Cta:"Probar 7 días por $0",
+    s3Title:"Elige tu acceso (Precio LATAM)",
+    anchor:"💡 Una sola sesión de terapia cuesta alrededor de $40 USD. Con Tierra tienes un año entero de acompañamiento diario por poco más de la mitad.",
+    badge:"ELEGIDO POR EL 72% · AHORRA 58%",
+    tiers:[
+      {id:"pro_yr",name:"Pro · Anual",mo:"$2.08/mes",yr:"$24.99 al año · 7 días por $0",base:24.99,sym:"$"},
+      {id:"vip_yr",name:"Extra VIP · Anual",mo:"$3.33/mes",yr:"$39.99/año · + Camino 6 meses + Libro (Texto y Audio)",base:39.99,sym:"$"},
+      {id:"pro_mo",name:"Pro · Mensual",mo:"$4.99/mes",yr:"Facturación mensual · cancela cuando quieras",base:4.99,sym:"$"}
+    ],
+    promoPh:"Código de psicólogo (ej. IVANOVA20)",
+    promoBtn:"Aplicar −20%",
+    promoOk:"¡Descuento de socio −20% aplicado al plan anual!",
+    promoBad:"Código no reconocido — usa un código de psicólogo socio (ej. IVANOVA20).",
+    s3Cta:"Probar 7 días por $0 → Abrir Tierra",
+    freeLink:"Continuar con la versión gratuita",
+    dsTitle:"Una opción más suave antes de salir",
+    dsSub:"Si la suscripción anual completa es demasiado hoy, puedes elegir una opción más ligera:",
+    dsA:"Opción A · −30% en Pro Anual: $17.49/año (mantiene 7 días gratis)",
+    dsB:"Opción B · Solo el Libro (Texto + Audio): $5 pago único, sin suscripción",
+    dsBtnA:"Aplicar −30% ($17.49/año)",
+    dsBtnB:"Solo el Libro ($5)",
+    dsFree:"Continuar con la versión gratuita",
+    friendNote:"🎁 Enlace regalo de un amigo detectado — tus 7 días de calma están listos."
+  },
+  pt:{
+    pill:"TESTE DE 60 SEGUNDOS · SEM POSITIVIDADE TÓXICA",
+    introTitle:"O que pesa mais no seu sistema nervoso agora?",
+    introSub:"Responda 3 perguntas rápidas e receba uma frase terapêutica acolhedora, 3 expirações guiadas e seu plano de 14 dias.",
+    startBtn:"Começar teste de 60 s",
+    qs:[
+      {q:"1 / 3 · O que mais drena sua energia hoje?",opts:[
+        {t:"Ansiedade noturna e mente acelerada",code:"ANXIETY"},
+        {t:"Hipercontrole e carregar tudo sozinho(a)",code:"CONTROL"},
+        {t:"Esgotamento silencioso e autocrítica",code:"BURNOUT"},
+        {t:"Solidão mesmo cercado(a) de pessoas",code:"LONELINESS"}
+      ]},
+      {q:"2 / 3 · Quando a tensão aperta mais?",opts:[
+        {t:"À noite, rolando o celular na cama",code:"NIGHT"},
+        {t:"Logo ao acordar antes do dia começar",code:"MORNING"},
+        {t:"Depois de conversas difíceis",code:"BOUNDARIES"}
+      ]},
+      {q:"3 / 3 · Por que afirmações comuns não funcionam?",opts:[
+        {t:"Parecem falsas e minha mente rebate",code:"HONEST"},
+        {t:"Esqueço de praticar depois de 2–3 dias",code:"HABIT"},
+        {t:"Preciso de 2 min de alívio físico, não palestras",code:"SOMATIC"}
+      ]}
+    ],
+    phrases:{
+      ANXIETY:"Você não precisa resolver sua vida inteira antes do amanhecer. Hoje só precisa atravessar esta noite com gentileza.",
+      CONTROL:"Soltar o que não é seu para carregar não é descuido — é como seu sistema nervoso volta a respirar.",
+      BURNOUT:"Seu cansaço não é fraqueza. Neste instante você pode expirar e não provar nada a ninguém.",
+      LONELINESS:"Precisar de acolhimento não te faz fraco(a). Esta noite você pode ficar do seu próprio lado."
+    },
+    orbCue:"4s INSPIRA · 6s EXPIRA",
+    s1Title:"Seu plano de calma de 14 dias está pronto",
+    s1Point:"Ponto A do seu teste: aliviar a tensão interna e sair do modo hipercontrole.",
+    s1Steps:[
+      "<b>Dias 1–4:</b> Frases sistêmicas (3 min/dia) + âncora respiratória de 2 minutos",
+      "<b>Dias 5–9:</b> Meditações guiadas de 20 min (base 528 Hz) + fechamento noturno",
+      "<b>Dias 10–14:</b> Diário somático de humor e apoio diário sem perfeccionismo"
+    ],
+    emailPh:"Seu e-mail para liberar os 7 dias grátis",
+    s1Cta:"Ver meu acesso",
+    s2Title:"Como funcionam seus 7 dias grátis",
+    tl:[
+      ["Hoje — $0","Acesso total a 65+ temas, 11 programas de 14 dias e meditações de 20 min."],
+      ["Dia 5 — Lembrete 48h antes","Avisamos antes de qualquer cobrança para você decidir com calma."],
+      ["Dia 7 — Início do plano","Continue automaticamente ou cancele em 1 toque quando quiser."]
+    ],
+    s2Cta:"Testar 7 dias por $0",
+    s3Title:"Escolha seu acesso (Preço LATAM)",
+    anchor:"💡 Uma única sessão de terapia custa cerca de $40 USD. Com a Tierra você tem um ano inteiro de apoio diário por pouco mais da metade.",
+    badge:"ESCOLHA DE 72% · ECONOMIZE 58%",
+    tiers:[
+      {id:"pro_yr",name:"Pro · Anual",mo:"$2.08/mês",yr:"$24.99 por ano · 7 dias por $0",base:24.99,sym:"$"},
+      {id:"vip_yr",name:"Extra VIP · Anual",mo:"$3.33/mês",yr:"$39.99/ano · + Caminho 6 meses + Livro (Texto e Áudio)",base:39.99,sym:"$"},
+      {id:"pro_mo",name:"Pro · Mensal",mo:"$4.99/mês",yr:"Cobrança mensal · cancele quando quiser",base:4.99,sym:"$"}
+    ],
+    promoPh:"Código de psicólogo (ex. IVANOVA20)",
+    promoBtn:"Aplicar −20%",
+    promoOk:"Desconto parceiro de −20% aplicado ao plano anual!",
+    promoBad:"Código não reconhecido — use um código de parceiro (ex. IVANOVA20).",
+    s3Cta:"Testar 7 dias por $0 → Abrir Tierra",
+    freeLink:"Continuar na versão gratuita",
+    dsTitle:"Uma opção mais leve antes de sair",
+    dsSub:"Se a assinatura anual parecer grande agora, escolha um passo mais suave:",
+    dsA:"Opção A · −30% no Pro Anual: $17.49/ano (mantém 7 dias grátis)",
+    dsB:"Opção B · Apenas o Livro (Texto + Áudio): $5 pagamento único",
+    dsBtnA:"Garantir −30% ($17.49/ano)",
+    dsBtnB:"Apenas o Livro ($5)",
+    dsFree:"Continuar na versão gratuita",
+    friendNote:"🎁 Presente de amigo detectado — seus 7 dias de calma estão liberados."
+  },
+  ru:{
+    pill:"ТЕСТ ЗА 60 СЕКУНД · БЕЗ ТОКСИЧНОГО ПОЗИТИВА",
+    introTitle:"Что сейчас давит на вашу нервную систему сильнее всего?",
+    introSub:"Ответьте на 3 коротких вопроса — получите точную терапевтическую фразу, 3 спокойных выдоха и личный план на 14 дней.",
+    startBtn:"Пройти тест за 60 секунд",
+    qs:[
+      {q:"1 / 3 · Что забирает больше всего сил прямо сейчас?",opts:[
+        {t:"Ночная тревога и бесконечная мысленная жвачка",code:"ANXIETY"},
+        {t:"Гиперконтроль и привычка тащить всё на себе",code:"CONTROL"},
+        {t:"Тихое выгорание и жёсткий внутренний критик",code:"BURNOUT"},
+        {t:"Одиночество даже среди людей",code:"LONELINESS"}
+      ]},
+      {q:"2 / 3 · В какой момент напряжение накрывает сильнее?",opts:[
+        {t:"Поздно вечером / при скроллинге в кровати",code:"NIGHT"},
+        {t:"Утром до начала дел",code:"MORNING"},
+        {t:"После напряжённых разговоров",code:"BOUNDARIES"}
+      ]},
+      {q:"3 / 3 · Почему обычные аффирмации обычно не работают?",opts:[
+        {t:"Звучат фальшиво — психика сразу спорит",code:"HONEST"},
+        {t:"Забываю практиковать через 2–3 дня",code:"HABIT"},
+        {t:"Нужен 2-минутный телесный выдох, а не лекции",code:"SOMATIC"}
+      ]}
+    ],
+    phrases:{
+      ANXIETY:"Вам не нужно решать всю жизнь до рассвета. Прямо сейчас достаточно бережно прожить эту ночь.",
+      CONTROL:"Отпустить то, что не принадлежит вам, — не безответственность, а способ вернуть нервной системе дыхание.",
+      BURNOUT:"Ваша усталость — не слабость. Прямо сейчас вам можно выдохнуть и ничего никому не доказывать.",
+      LONELINESS:"Потребность в тепле не делает вас слабым. Сегодня вечером можно остаться на своей стороне."
+    },
+    orbCue:"4с ВДОХ · 6с ВЫДОХ",
+    s1Title:"Ваш план на ближайшие 14 дней готов",
+    s1Point:"Точка А из теста: снять внутреннее напряжение и выйти из режима гиперконтроля.",
+    s1Steps:[
+      "<b>Дни 1–4:</b> Системные фразы (3 мин/день) + 2-минутный дыхательный якорь",
+      "<b>Дни 5–9:</b> 20-минутные аудиомедитации (фон 528 Гц) + вечернее закрытие дня",
+      "<b>Дни 10–14:</b> Трекер телесных откликов и устойчивая опора без перфекционизма"
+    ],
+    emailPh:"Ваш email для активации 7 дней за 0 ₽",
+    s1Cta:"Посмотреть мой доступ",
+    s2Title:"Как пройдут ваши 7 дней бесплатно",
+    tl:[
+      ["Сегодня — 0 ₽","Полный доступ к 65+ темам, 11 программам на 14 дней и 20-мин медитациям."],
+      ["День 5 — Напоминание за 48 ч","Заранее предупредим до окончания триала — без скрытых списаний."],
+      ["День 7 — Начало подписки","Продолжайте в своём ритме или отмените в 1 клик в любой момент."]
+    ],
+    s2Cta:"Попробовать 7 дней за 0 ₽",
+    s3Title:"Выберите ваш доступ",
+    anchor:"💡 Одна сессия с психологом стоит в среднем 5 000 ₽. В Tierra вы получаете год ежедневной поддержки за половину этой цены.",
+    badge:"ВЫБОР 72% · ВЫГОДА 58%",
+    tiers:[
+      {id:"pro_yr",name:"Pro · Год",mo:"207 ₽/мес",yr:"2 490 ₽ раз в год · 7 дней за 0 ₽",base:2490,sym:"₽"},
+      {id:"vip_yr",name:"Extra VIP · Год",mo:"374 ₽/мес",yr:"4 490 ₽/год · + 6-мес. путь + Книга (текст и аудио)",base:4490,sym:"₽"},
+      {id:"pro_mo",name:"Pro · Месяц",mo:"490 ₽/мес",yr:"Помесячно · отмена в 1 клик",base:490,sym:"₽"}
+    ],
+    promoPh:"Промокод психолога (напр. IVANOVA20)",
+    promoBtn:"Применить −20%",
+    promoOk:"Партнёрская скидка −20% применена к годовому тарифу!",
+    promoBad:"Код не найден — введите промокод психолога-партнёра (напр. IVANOVA20).",
+    s3Cta:"Попробовать 7 дней за 0 ₽ → Открыть Tierra",
+    freeLink:"Продолжить в бесплатной версии",
+    dsTitle:"Мягкий вариант перед уходом",
+    dsSub:"Если годовая подписка сейчас кажется большой — можно начать спокойнее:",
+    dsA:"Вариант А · −30% на Pro Год: 1 790 ₽/год (7 дней бесплатно сохраняются)",
+    dsB:"Вариант Б · Только книга «Место человека в мире» (текст + аудио): 590 ₽ разово",
+    dsBtnA:"Забрать −30% (1 790 ₽/год)",
+    dsBtnB:"Только книга (590 ₽)",
+    dsFree:"Продолжить в бесплатной версии",
+    friendNote:"🎁 Открыта ссылка-подарок от близкого — ваши 7 дней спокойствия готовы."
+  }
+};
+
+const params = new URLSearchParams(location.search);
+let lang = ["en","es","pt","ru"].includes((params.get("lang")||"").toLowerCase()) ? params.get("lang").toLowerCase() : "en";
+let ref = params.get("ref") || "";
+let step = 0; // 0 intro, 1..3 qs, 4 screen1 (mirror+plan), 5 screen2 (timeline), 6 screen3 (pricing)
+let themeCode = "CONTROL";
+let selTier = "pro_yr";
+let promoApplied = false;
+let downsellShown = false;
+let userEmail = "";
+
+function setLang(l){
+  lang = l;
+  document.querySelectorAll("#langBar button").forEach(b=>b.classList.toggle("active", b.dataset.l===l));
+  render();
+}
+document.querySelectorAll("#langBar button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+function fmtPrice(base, sym, discount){
+  const val = discount ? base * 0.8 : base;
+  if(sym==="₽") return Math.round(val).toLocaleString("ru-RU") + " ₽";
+  return "$" + val.toFixed(2);
+}
+
+function openDeepLink(extra=""){
+  const url = `tierra://theme/${themeCode}?source=quiz&lang=${lang}&trial=7d_pro&tier=${selTier}${promoApplied?"&promo=20":""}${extra}`;
+  alert("Deep link ready for Tierra App / Web Checkout:\n\n" + url + (userEmail ? "\nEmail: " + userEmail : ""));
+}
+
+function openDownsell(){
+  if(downsellShown){ openDeepLink("&mode=free"); return; }
+  downsellShown = true;
+  const c = COPY[lang];
+  document.getElementById("downsellBody").innerHTML = `
+    <div class="pill">TIERRA · SOFT OFFER</div>
+    <h2>${c.dsTitle}</h2>
+    <p class="sub">${c.dsSub}</p>
+    <div class="plan-step"><b>A.</b> ${c.dsA}</div>
+    <div class="plan-step"><b>B.</b> ${c.dsB}</div>
+    <button class="btn" onclick="closeDownsell();openDeepLink('&downsell=30pct')">${c.dsBtnA}</button>
+    <button class="btn-sec" onclick="closeDownsell();openDeepLink('&downsell=book_tripwire')">${c.dsBtnB}</button>
+    <button class="link-muted" onclick="closeDownsell();openDeepLink('&mode=free')">${c.dsFree}</button>
+  `;
+  document.getElementById("downsellModal").classList.add("open");
+}
+function closeDownsell(){ document.getElementById("downsellModal").classList.remove("open"); }
+
+function applyPromo(){
+  const inp = document.getElementById("promoIn").value.trim().toUpperCase();
+  const c = COPY[lang];
+  if(/^(PSY|IVANOVA|[A-Z]{3,}20)/.test(inp)){
+    promoApplied = true;
+    render();
+    document.getElementById("promoMsg").textContent = c.promoOk;
+  } else {
+    document.getElementById("promoMsg").textContent = c.promoBad;
+  }
+}
+
+function render(){
+  const c = COPY[lang];
+  const el = document.getElementById("app");
+  const pct = Math.min(100, Math.round((step / 6) * 100));
+  if(step === 0){
+    el.innerHTML = `
+      <div class="pill">${c.pill}</div>
+      ${ref==="friend" ? `<div class="anchor-box">${c.friendNote}</div>` : ""}
+      <h1>${c.introTitle}</h1>
+      <p class="sub">${c.introSub}</p>
+      <div class="orb-wrap"><div class="orb">${c.orbCue}</div></div>
+      <button class="btn" onclick="step=1;render()">${c.startBtn}</button>
+    `;
+  } else if(step >= 1 && step <= 3){
+    const q = c.qs[step-1];
+    el.innerHTML = `
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <h2>${q.q}</h2>
+      <div style="margin-top:14px">
+        ${q.opts.map(o=>`<button class="opt" onclick="${step===1?`themeCode='${o.code}';`:''}step=${step+1};render()">${o.t}</button>`).join("")}
+      </div>
+    `;
+  } else if(step === 4){
+    const phrase = c.phrases[themeCode] || c.phrases.CONTROL;
+    el.innerHTML = `
+      <div class="prog"><i style="width:72%"></i></div>
+      <div class="pill">1 / 3 · PERSONAL PLAN</div>
+      <h2>${c.s1Title}</h2>
+      <p class="sub">${c.s1Point}</p>
+      <div class="phrase-box">“${phrase}”</div>
+      ${c.s1Steps.map(s=>`<div class="plan-step">${s}</div>`).join("")}
+      <input class="email-in" id="emIn" type="email" placeholder="${c.emailPh}" value="${userEmail}" oninput="userEmail=this.value">
+      <button class="btn" onclick="step=5;render()">${c.s1Cta}</button>
+    `;
+  } else if(step === 5){
+    el.innerHTML = `
+      <div class="prog"><i style="width:86%"></i></div>
+      <div class="pill">2 / 3 · ZERO SURPRISES</div>
+      <h2>${c.s2Title}</h2>
+      <div class="timeline">
+        ${c.tl.map(t=>`<div class="tl-item"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("")}
+      </div>
+      <button class="btn" onclick="step=6;render()">${c.s2Cta}</button>
+    `;
+  } else {
+    el.innerHTML = `
+      <button class="close-x" title="Close" onclick="openDownsell()">✕</button>
+      <div class="prog"><i style="width:100%"></i></div>
+      <h2>${c.s3Title}</h2>
+      <div class="anchor-box">${c.anchor}</div>
+      ${c.tiers.map(t=>{
+        const disc = promoApplied && t.id !== "pro_mo";
+        const priceYr = fmtPrice(t.base, t.sym, disc);
+        return `
+        <div class="tier ${selTier===t.id?'sel':''}" onclick="selTier='${t.id}';render()">
+          ${t.id==='pro_yr'?`<div class="tier-badge">${c.badge}</div>`:''}
+          <div class="tier-top">
+            <span class="tier-name">${t.name}</span>
+            <span class="tier-mo">${t.mo}</span>
+          </div>
+          <div class="tier-yr">${disc ? `<s>${t.yr}</s> → <b>${priceYr} (−20%)</b>` : t.yr}</div>
+        </div>`;
+      }).join("")}
+      <div class="promo-row">
+        <input id="promoIn" placeholder="${c.promoPh}">
+        <button onclick="applyPromo()">${c.promoBtn}</button>
+      </div>
+      <div class="promo-msg" id="promoMsg">${promoApplied ? c.promoOk : ""}</div>
+      <button class="btn" onclick="openDeepLink()">${c.s3Cta}</button>
+      <button class="link-muted" onclick="openDownsell()">${c.freeLink}</button>
+      <p class="small-note">100% On-Device Privacy · Cancel in 1 tap anytime</p>
+    `;
+  }
+}
+
+setLang(lang);
+</script>
+</body>
+</html>
